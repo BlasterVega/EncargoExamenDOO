@@ -7,8 +7,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MascotasDAO {
-    public List<Mascota> ListarMascotas() throws SQLException {
+public class MascotasDAO implements MascotasDAOint {
+    public List<Mascota> ListarMascotas() throws  PestistenciaException, SQLException {
         List<Mascota> mascotas = new ArrayList<>();
         Mascota mascota;
         String sql = "SELECT * FROM mascota;";
@@ -41,7 +41,7 @@ public class MascotasDAO {
         }
         return mascotas;
     }
-    public void AgregarMascota(Mascota mascota){
+    public void AgregarMascota(Mascota mascota)throws  PestistenciaException{
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = null;
             if (mascota instanceof Perro) {
@@ -77,7 +77,7 @@ public class MascotasDAO {
             //TODO excepcion "No se pudo agregar la mascota"
         }
     }
-    public void ActualizarMascota(Mascota mascota){
+    public void ActualizarMascota(Mascota mascota)throws  PestistenciaException{
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
@@ -104,7 +104,7 @@ public class MascotasDAO {
             //TODO excepcion "No se pudo actualizar la mascota"
         }
     }
-    public void EliminarMascota(String codFicha){
+    public void EliminarMascota(String codFicha)throws  PestistenciaException{
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = con.prepareStatement("DELETE FROM mascota WHERE cod_ficha = ?;");
             ps.setString(1,codFicha);
@@ -117,7 +117,7 @@ public class MascotasDAO {
 
     //Inserción Tutor
 
-    public void InsertarTutor(Tutor tutor){
+    public void InsertarTutor(Tutor tutor) throws  PestistenciaException{
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("INSERT INTO tutor(rut,nombre_completo,telefono) VALUES (?,?,?);");

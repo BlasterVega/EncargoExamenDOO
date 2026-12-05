@@ -1,11 +1,13 @@
 package cl.encargoexamendoo.dao;
 import cl.encargoexamendoo.model.*;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public interface MascotasDAOint  {
 
-    List<Mascota> ListarMascotas () throws PestistenciaException;
+
+    List<Mascota> ListarMascotas () throws PestistenciaException, SQLException;
 
     void AgregarMascotas() throws PestistenciaException;
 
@@ -13,5 +15,5 @@ public interface MascotasDAOint  {
 
     void EliminarMascota () throws PestistenciaException;
 
-
+    void InsertarTutor() throws PestistenciaException;
 }
