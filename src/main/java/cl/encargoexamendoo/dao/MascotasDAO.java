@@ -16,19 +16,19 @@ public class MascotasDAO {
             Statement stm = con.createStatement();
             ResultSet rs = stm.executeQuery(sql);
             while (rs.next()){
-                if (true){      //TODO conviene tener una columna para el tipo de mascota pq tiene que existir el objeto para usar instanceof
+                if (rs.getInt("tipo_mascota") == 1){      //TODO conviene tener una columna para el tipo de mascota pq tiene que existir el objeto para usar instanceof
                     mascota = new Perro(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),rs.getDouble("peso"),
                             rs.getString("raza"),rs.getString("tamanio"));
                     mascotas.add(mascota);
                 }
-                if (true){
+                if (rs.getInt("tipo_mascota") == 2){
                     mascota = new Gato(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),rs.getDouble("peso"),
                             rs.getString("tipo_pelaje"),rs.getBoolean("chip")?true:false);
                     mascotas.add(mascota);
                 }
-                if (true){
+                if (rs.getInt("tipo_mascota") == 3){
                     mascota = new Exotico(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),
                             rs.getDouble("peso"),rs.getString("especie"));
