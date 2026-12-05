@@ -30,7 +30,9 @@ public class Perro extends Mascota implements CuidadosEspeciales{
     }
 
 
-    public void generarFichaMedica() {
-        //TODO cálculos
+    public double generarFichaMedica() {
+        if (getTamanio().equalsIgnoreCase("Mediano")) return TARIFABASE + 4000;
+        if (getTamanio().equalsIgnoreCase("Grande")) return TARIFABASE + 8000;
+        else return TARIFABASE;
     }
 }
