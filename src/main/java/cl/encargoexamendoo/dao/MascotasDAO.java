@@ -7,8 +7,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MascotasDAO {
-    public List<Mascota> ListarMascotas() throws SQLException {
+public class MascotasDAO implements MascotasDAOint {
+    @Override
+    public List<Mascota> ListarMascotas() throws  PestistenciaException, SQLException {
         List<Mascota> mascotas = new ArrayList<>();
         Mascota mascota;
         String sql = "SELECT * FROM mascota;";
@@ -36,12 +37,14 @@ public class MascotasDAO {
                 }
             }
         } catch (SQLException sqle){
-            throw new PestistenciaException(sqle.getMessage());
+            throw new PestistenciaException("No se pudo listar las mascotas");
 
         }
         return mascotas;
     }
-    public void AgregarMascota(Mascota mascota){
+
+    @Override
+    public void AgregarMascotas(Mascota mascota) throws PestistenciaException {
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = null;
             if (mascota instanceof Perro) {
@@ -72,12 +75,12 @@ public class MascotasDAO {
             }
         }catch (SQLException sqle){
 
-            throw new PestistenciaException(sqle.getMessage());
+            throw new PestistenciaException("No se pudo agregar la mascota");
 
-            //TODO excepcion "No se pudo agregar la mascota"
         }
     }
-    public void ActualizarMascota(Mascota mascota){
+    @Override
+    public void ActualizarMascota(Mascota mascota)throws  PestistenciaException{
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
@@ -100,24 +103,25 @@ public class MascotasDAO {
                 ps.setDouble(3, mascota.getPeso());
             }
         } catch (SQLException sqle) {
-            throw new PestistenciaException(sqle.getMessage());
-            //TODO excepcion "No se pudo actualizar la mascota"
+            throw new PestistenciaException("No se pudo actualizar la mascota");
+
         }
     }
-    public void EliminarMascota(String codFicha){
+    @Override
+    public void EliminarMascota(String codFicha)throws  PestistenciaException{
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = con.prepareStatement("DELETE FROM mascota WHERE cod_ficha = ?;");
             ps.setString(1,codFicha);
             ps.executeUpdate();
         }catch (SQLException sqle){
-            throw new PestistenciaException(sqle.getMessage());
-            //TODO excepcion "No se pudo eliminar la mascota"
+            throw new PestistenciaException("No se pudo eliminar la mascota");
+
         }
     }
 
     //Inserción Tutor
-
-    public void InsertarTutor(Tutor tutor){
+    @Override
+    public void InsertarTutor(Tutor tutor) throws  PestistenciaException{
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("INSERT INTO tutor(rut,nombre_completo,telefono) VALUES (?,?,?);");
@@ -126,8 +130,8 @@ public class MascotasDAO {
             ps.setInt(3,tutor.getTelefono());
             ps.executeUpdate();
         }catch (SQLException sqle){
-            throw new PestistenciaException(sqle.getMessage());
-            //TODO excepcion "No se pudo agregar el tutor"
+            throw new PestistenciaException("No se pudo agregar el tutor");
+
         }
     }
 }
