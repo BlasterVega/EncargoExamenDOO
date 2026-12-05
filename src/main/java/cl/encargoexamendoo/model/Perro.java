@@ -1,0 +1,36 @@
+package cl.encargoexamendoo.model;
+
+public class Perro extends Mascota implements CuidadosEspeciales{
+    private String raza;
+    private String tamanio;
+    private final double TARIFABASE = 25000; //se mantiene si es pequeño +4k si es mediano 8k si es grande
+
+    public Perro(String id, String nombre, int edad, double peso, String raza, String tamanio) {
+        super(id, nombre, edad, peso);
+        setRaza(raza);
+        setTamanio(tamanio);
+    }
+
+    public void setRaza(String raza) {
+        if (raza == null || raza.trim().isEmpty()) return; //TODO alerta o mensaje en label
+        this.raza = raza;
+    }
+
+    public void setTamanio(String tamanio) {
+        if (tamanio == null || !tamanio.equalsIgnoreCase("Pequeño") || !tamanio.equalsIgnoreCase("Mediano") || !tamanio.equalsIgnoreCase("Grande")) return; //TODO alerta o mensaje en label
+        this.tamanio = tamanio;
+    }
+
+    public String getRaza() {
+        return raza;
+    }
+
+    public String getTamanio() {
+        return tamanio;
+    }
+
+
+    public void generarFichaMedica() {
+        //TODO cálculos
+    }
+}
