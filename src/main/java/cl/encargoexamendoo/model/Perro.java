@@ -5,8 +5,8 @@ public class Perro extends Mascota implements CuidadosEspeciales{
     private String tamanio;
     private final double TARIFABASE = 25000; //se mantiene si es pequeño +4k si es mediano 8k si es grande
 
-    public Perro(String id, String nombre, int edad, double peso, String raza, String tamanio) {
-        super(id, nombre, edad, peso);
+    public Perro(String codigoFicha,int tipoMascota,String nombre, int edad, double peso, String raza, String tamanio) {
+        super(codigoFicha,tipoMascota, nombre, edad, peso);
         setRaza(raza);
         setTamanio(tamanio);
     }

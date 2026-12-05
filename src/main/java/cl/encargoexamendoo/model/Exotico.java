@@ -4,8 +4,8 @@ public class Exotico extends Mascota implements CuidadosEspeciales{
     private String especie;
     private final double TARIFABASE = 30000; //+10k si requiere habitat termico
 
-    public Exotico(String id, String nombre, int edad, double peso, String especie) {
-        super(id,nombre, edad, peso);
+    public Exotico(String codigoFicha, int tipoMascota, String nombre, int edad, double peso, String especie) {
+        super(codigoFicha,tipoMascota, nombre, edad, peso);
         setEspecie(especie);
     }
 
