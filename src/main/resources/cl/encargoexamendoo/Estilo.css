@@ -1,0 +1,235 @@
+/* =========================================================
+   TEMA VERDE PRINCIPAL + OSCURO + BLANCO (UNIFICADO)
+   Clínica Veterinaria "Patitas Felices"
+   Paleta:
+   - Verde principal:   #1F6E58 (Verde esmeralda clínico)
+   - Verde vibrante:    #2A8F73 (Hover y acentos activos)
+   - Verde profundo:    #133D32 (Cabeceras y selecciones)
+   - Fondo oscuro base: #101614 (Negro verdoso muy oscuro)
+   - Fondo tarjeta/grid:#1C2623 (Gris oscuro con matiz verde)
+   - Blanco puro/hueso: #FFFFFF / #F2F6F4
+   ========================================================= */
+
+.root, .raiz {
+    -fx-font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #101614;
+}
+
+/* Textos generales en blanco */
+.label {
+    -fx-text-fill: #F2F6F4;
+}
+
+/* Encabezados y títulos */
+.titulo-principal {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.subtitulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4CC4A1; /* Verde claro brillante */
+}
+
+/* =========================================================
+   CONTENEDORES, PANELES Y GRIDPANE
+   ========================================================= */
+
+/* Barra superior verde protagonista */
+.barra-superior {
+    -fx-background-color: #1F6E58;
+    -fx-padding: 14px 20px;
+    -fx-border-color: transparent transparent #2A8F73 transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+/* Contenedores tipo tarjeta y GridPane de formulario */
+.panel-tarjeta, .grid-formulario {
+    -fx-background-color: #1C2623; /* Distinto al #101614 de root */
+    -fx-background-radius: 8px;
+    -fx-border-color: #1F6E58;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-padding: 16px;
+}
+
+/* Fondo verde bosque para secciones destacadas */
+.fondo-verde-oscuro {
+    -fx-background-color: #16332B;
+    -fx-background-radius: 8px;
+    -fx-border-color: #2A8F73;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 14px;
+}
+
+/* =========================================================
+   CAMPOS DE TEXTO, COMBOBOX Y CHECKBOX
+   ========================================================= */
+.text-field, .combo-box {
+    -fx-background-color: #101614;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #8FA89F;
+    -fx-border-color: #1F6E58;
+    -fx-border-width: 1.2px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 10px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #4CC4A1;
+    -fx-border-width: 1.8px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #1C2623;
+    -fx-text-fill: #FFFFFF;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1C2623;
+    -fx-border-color: #1F6E58;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #1F6E58;
+    -fx-text-fill: #FFFFFF;
+}
+
+.check-box {
+    -fx-text-fill: #F2F6F4;
+}
+
+.check-box .box {
+    -fx-background-color: #101614;
+    -fx-border-color: #1F6E58;
+    -fx-border-radius: 3px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #4CC4A1;
+}
+
+/* Campos deshabilitados (RF4 y RF6) */
+.text-field:disabled, .combo-box:disabled, .check-box:disabled {
+    -fx-opacity: 0.45;
+    -fx-background-color: #141B19;
+    -fx-border-color: #2B3B36;
+}
+
+/* =========================================================
+   BOTONES (Verde esmeralda protagonista)
+   ========================================================= */
+.button {
+    -fx-background-color: #1F6E58;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-border-color: #2A8F73;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2A8F73;
+    -fx-border-color: #FFFFFF;
+}
+
+.button:pressed {
+    -fx-background-color: #133D32;
+}
+
+.boton-secundario {
+    -fx-background-color: #1C2623;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #1F6E58;
+    -fx-border-width: 1.5px;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #1F6E58;
+    -fx-border-color: #FFFFFF;
+}
+
+.boton-peligro {
+    -fx-background-color: #7A2828;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #B84242;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #9E3333;
+    -fx-border-color: #FFFFFF;
+}
+
+/* =========================================================
+   TABLA (TableView)
+   ========================================================= */
+.table-view {
+    -fx-background-color: #1C2623;
+    -fx-border-color: #1F6E58;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1F6E58;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #133D32 transparent transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #1C2623;
+    -fx-border-color: transparent transparent #101614 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #161F1C;
+}
+
+.table-cell {
+    -fx-text-fill: #F2F6F4;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #1F6E58;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   ESTILOS POR ESTADO (Variante I2 si aplica)
+   ========================================================= */
+.estado-ingresado {
+    -fx-background-color: #3B3419;
+}
+
+.estado-tratamiento {
+    -fx-background-color: #173642;
+}
+
+.estado-alta {
+    -fx-background-color: #194739;
+}
+
+.estado-entregado {
+    -fx-background-color: #242B29;
+}
