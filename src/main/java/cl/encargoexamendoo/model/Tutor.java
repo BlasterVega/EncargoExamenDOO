@@ -2,18 +2,20 @@ package cl.encargoexamendoo.model;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
 import cl.encargoexamendoo.model.*;
 
 public class Tutor {
     private String rut;
     private String nombreCompleto;
     private int telefono;
-    private final List<Mascota> mascotas = new ArrayList<>();
+    private final List<Mascota> mascotas;
 
     public Tutor(String rut, String nombreCompleto, int telefono) {
         setRut(rut);
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
+        mascotas = Arrays.asList(new Mascota[3]);
     }
 
     public void setRut(String rut) {
