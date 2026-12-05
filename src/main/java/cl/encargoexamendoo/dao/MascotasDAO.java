@@ -17,19 +17,19 @@ public class MascotasDAO {
             ResultSet rs = stm.executeQuery(sql);
             while (rs.next()){
                 if (true){      //TODO conviene tener una columna para el tipo de mascota pq tiene que existir el objeto para usar instanceof
-                    mascota = new Perro(rs.getString("id"),rs.getString("nombre"),
+                    mascota = new Perro(rs.getString("cod_ficha"),rs.getString("nombre"),
                             rs.getInt("edad"),rs.getDouble("peso"),rs.getString("raza"),
                             rs.getString("tamanio"));
                     mascotas.add(mascota);
                 }
                 if (true){
-                    mascota = new Gato(rs.getString("id"),rs.getString("nombre"),
+                    mascota = new Gato(rs.getString("cod_ficha"),rs.getString("nombre"),
                             rs.getInt("edad"),rs.getDouble("peso"),rs.getString("tipo_pelaje"),
                             rs.getBoolean("chip")?true:false);
                     mascotas.add(mascota);
                 }
                 if (true){
-                    mascota = new Exotico(rs.getString("id"),rs.getString("nombre"),
+                    mascota = new Exotico(rs.getString("cod_ficha"),rs.getString("nombre"),
                             rs.getInt("edad"),rs.getDouble("peso"),rs.getString("especie"));
                     mascotas.add(mascota);
                 }
@@ -41,8 +41,9 @@ public class MascotasDAO {
     }
     public void AgregarMascota(Mascota mascota){
         try (Connection con = ConnectDB.getConnection()){
+            PreparedStatement ps = null;
             if (mascota instanceof Perro) {
-                PreparedStatement ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,raza,tamanio VALUES (?,?,?,?,?);");
+                ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,raza,tamanio VALUES (?,?,?,?,?);");
                 ps.setString(1, mascota.getNombre());
                 ps.setInt(2,mascota.getEdad());
                 ps.setDouble(3,mascota.getPeso());
@@ -51,7 +52,7 @@ public class MascotasDAO {
                 ps.executeUpdate();
             }
             if (mascota instanceof Gato) {
-                PreparedStatement ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,tipo_pelaje,chip)");
+                ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,tipo_pelaje,chip)");
                 ps.setString(1, mascota.getNombre());
                 ps.setInt(2,mascota.getEdad());
                 ps.setDouble(3,mascota.getPeso());
@@ -60,22 +61,50 @@ public class MascotasDAO {
                 ps.executeUpdate();
             }
             if (mascota instanceof Exotico) {
-                PreparedStatement ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,especie) VALUES (?,?,?,?);");
+                ps = con.prepareStatement("INSERT INTO mascota(nombre,edad,peso,especie) VALUES (?,?,?,?);");
                 ps.setString(1, mascota.getNombre());
                 ps.setInt(2, mascota.getEdad());
                 ps.setDouble(3, mascota.getPeso());
                 ps.setString(4, ((Exotico) mascota).getEspecie());
                 ps.executeUpdate();
             }
-
         }catch (SQLException sqle){
             //TODO excepcion
         }
     }
     public void ActualizarMascota(Mascota mascota){
-
+        PreparedStatement ps = null;
+        try (Connection con = ConnectDB.getConnection()){
+            ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
+            if (mascota instanceof Perro){
+                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso,raza,tamanio) SET nombre = ?,edad = ?, peso = ?,raza = ?,tamanio = ?;");
+                ps.setString(1, mascota.getNombre());
+                ps.setInt(2, mascota.getEdad());
+                ps.setDouble(3, mascota.getPeso());
+            }
+            if (mascota instanceof Gato){
+                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
+                ps.setString(1, mascota.getNombre());
+                ps.setInt(2, mascota.getEdad());
+                ps.setDouble(3, mascota.getPeso());
+            }
+            if (mascota instanceof Exotico){
+                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
+                ps.setString(1, mascota.getNombre());
+                ps.setInt(2, mascota.getEdad());
+                ps.setDouble(3, mascota.getPeso());
+            }
+        } catch (SQLException sqle) {
+            //TODO excepcion
+        }
     }
-    public void EliminarMascota(int id){
-
+    public void EliminarMascota(String codFicha){
+        try (Connection con = ConnectDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement("DELETE FROM mascota WHERE cod_ficha = ?;");
+            ps.setString(1,codFicha);
+            ps.executeUpdate();
+        }catch (SQLException sqle){
+            //TODO excepcion
+        }
     }
 }
