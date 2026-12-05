@@ -36,7 +36,8 @@ public class MascotasDAO {
                 }
             }
         } catch (SQLException sqle){
-            throw new RuntimeException("No ");
+            throw new PestistenciaException(sqle.getMessage());
+
         }
         return mascotas;
     }
@@ -70,6 +71,9 @@ public class MascotasDAO {
                 ps.executeUpdate();
             }
         }catch (SQLException sqle){
+
+            throw new PestistenciaException(sqle.getMessage());
+
             //TODO excepcion "No se pudo agregar la mascota"
         }
     }
@@ -96,6 +100,7 @@ public class MascotasDAO {
                 ps.setDouble(3, mascota.getPeso());
             }
         } catch (SQLException sqle) {
+            throw new PestistenciaException(sqle.getMessage());
             //TODO excepcion "No se pudo actualizar la mascota"
         }
     }
@@ -105,6 +110,7 @@ public class MascotasDAO {
             ps.setString(1,codFicha);
             ps.executeUpdate();
         }catch (SQLException sqle){
+            throw new PestistenciaException(sqle.getMessage());
             //TODO excepcion "No se pudo eliminar la mascota"
         }
     }
@@ -120,6 +126,7 @@ public class MascotasDAO {
             ps.setInt(3,tutor.getTelefono());
             ps.executeUpdate();
         }catch (SQLException sqle){
+            throw new PestistenciaException(sqle.getMessage());
             //TODO excepcion "No se pudo agregar el tutor"
         }
     }
