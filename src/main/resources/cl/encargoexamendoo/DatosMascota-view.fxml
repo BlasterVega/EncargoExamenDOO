@@ -28,7 +28,7 @@
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </HBox.margin>
                                     </Button>
-                                    <Button fx:id="btnEliminaMascota" mnemonicParsing="false" onAction="#onEliminarMascota" text="Eliminar">
+                                    <Button fx:id="btnEliminarMascota" mnemonicParsing="false" onAction="#onEliminarMascota" text="Eliminar">
                                        <HBox.margin>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </HBox.margin>
@@ -42,7 +42,7 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <TableView fx:id="tvDatoMascota" prefHeight="298.0" prefWidth="601.0">
+                  <TableView fx:id="tvDatosMascotas" prefHeight="298.0" prefWidth="601.0">
                     <columns>
                       <TableColumn fx:id="clCodigo" prefWidth="107.20001077651978" text="Codigo Ficha" />
                         <TableColumn fx:id="clNombre" prefWidth="65.59998321533203" text="Nombre" />
