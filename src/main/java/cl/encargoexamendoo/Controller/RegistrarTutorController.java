@@ -6,22 +6,25 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.awt.*;
+
 import java.io.IOException;
 
 public class RegistrarTutorController {
-
+    @FXML
+    private Button btnRegistrarTutor;
     @FXML
     private TextField txtNombreTutor;
     @FXML
     private TextField txtRutTutor;
     @FXML
     private TextField txtTelefonoTutor;
-    @FXML
-    private Button btnRegistrarTutor;
+
     @FXML
     private Button btnCancelarTutor;
     @FXML
@@ -33,14 +36,12 @@ public class RegistrarTutorController {
     }
 
     @FXML
-    public void oncancelarTutor (ActionEvent event) {
-
+    public void onCancelar (ActionEvent event) {
         abrirVentamaModal("/cl/encargoexamendoo/Main-viw.fxml","Main-view",event);
-
     }
 
     @FXML
-    public void onRegistrarTutor (ActionEvent event) {
+    public void onRegistarTutor (ActionEvent event) {
         abrirVentamaModal("/cl/encargoexamendoo/Main-viw.fxml","Main-view",event);
     }
 
@@ -65,6 +66,4 @@ public class RegistrarTutorController {
         }
 
     }
-
-
 }
