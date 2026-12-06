@@ -1,6 +1,8 @@
 package cl.encargoexamendoo.Controller;
 
-import cl.encargoexamendoo.model.Tutor;
+import cl.encargoexamendoo.dao.MascotasDAO;
+import cl.encargoexamendoo.dao.PersistenciaException;
+import cl.encargoexamendoo.model.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,11 +14,12 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import javax.swing.*;
 import java.io.IOException;
-import java.util.List;
 
 public class RegistrarMascota {
+    private int serie = 1000; //TODO cambiar por valor maximo presente en las fichas
+    MascotasDAO mascotasDAO = new MascotasDAO();
+
     @FXML private ComboBox<String> tipoMascotas;
     @FXML private TextField nombreMascota;
     @FXML private TextField edadMascotas;
@@ -34,14 +37,15 @@ public class RegistrarMascota {
     @FXML private ComboBox<String> pelajeGato;
     @FXML private CheckBox ckTieneChip;
 
-    @FXML private ComboBox<String> tipoExotico;
-    @FXML private CheckBox tieneHabitatTermico;
+    @FXML private ComboBox<String> tipoExotico; //TODO no es visible
+    @FXML private CheckBox tieneHabitatTermico; //TODO no es visible
 
     @FXML private Button btnRegistrar;
 
     @FXML private Button irRegistrarTutor;
     @FXML private Button irDatosTutor;
     @FXML private Button irDatosMascotas;
+
 
     @FXML
     public void initialize() {
@@ -72,13 +76,12 @@ public class RegistrarMascota {
     private void onMascotaRegistro(ActionEvent event){
         String tipo = tipoMascotas.getValue();
         String nombre = nombreMascota.getText().trim();
-        /*String tutor = cbSelectTutor.getValue().getNombreCompleto();*/
         if (tipo == null || nombre.isBlank()
                 || edadMascotas.getText().isBlank()
                 || pesoMascotas.getText().isBlank()
                 /*|| tutor == null*/){
 
-            lblMsg.setText("Ingresar Datos los Datos de la Mascota.");
+            lblMsg.setText("Ingresar los datos de la mascota.");
             return;
         }
 
@@ -87,36 +90,103 @@ public class RegistrarMascota {
             double peso = Double.parseDouble(pesoMascotas.getText().trim());
 
             if (edad < 0){
-                lblMsg.setText("Edad no puede ser negativa.");
+                lblMsg.setText("La edad no puede ser negativa.");
                 return;
             }
 
             if (peso <= 0){
-                lblMsg.setText("Peso debe ser mayor a 0.");
+                lblMsg.setText("El peso debe ser mayor a 0.");
                 return;
             }
 
-            lblMsg.setText("Mascota " + nombre + " " + tipo + " guardar.");
+            String nuevaFicha;
+            Mascota nuevaMascota;
+            switch (tipo){
+                case "Perro":
+                    if (razaPerro.getText() == null || razaPerro.getText().trim().isBlank()){
+                        lblMsg.setText("Escriba la raza del perro.");
+                        break;
+                    }
+
+                    if (tamanioPerro.getValue() == null) {
+                        lblMsg.setText("Debe seleccionar el tamaño del perro.");
+                        break;
+                    }
+                    if (cbSelectTutor.getValue() == null){
+                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
+                        break;
+                    }
+                    nuevaFicha = "VET" + serie;
+                    nuevaMascota = new Perro(nuevaFicha,1,nombreMascota.getText(),
+                            edad,peso,razaPerro.getText(),tamanioPerro.getValue());
+                    try {
+                        mascotasDAO.AgregarMascotas(nuevaMascota);
+                        serie++;
+                    } catch (PersistenciaException e) {
+                        lblMsg.setText(e.getMessage());
+                    }
+                    break;
+                case "Gato":
+                    if (pelajeGato.getValue() == null){
+                        lblMsg.setText("Debe seleccionar el pelaje del gato.");
+                        break;
+                    }
+                    if (cbSelectTutor.getValue() == null){
+                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
+                        break;
+                    }
+                    nuevaFicha = "VET" + serie;
+                    nuevaMascota = new Gato(nuevaFicha,2,nombreMascota.getText(),
+                            edad,peso,pelajeGato.getValue(),ckTieneChip.isPressed());
+                    try {
+                        mascotasDAO.AgregarMascotas(nuevaMascota);
+                        serie++;
+                    } catch (PersistenciaException e) {
+                        lblMsg.setText(e.getMessage());
+                    }
+                    break;
+                case "Exótico":
+                    if (tipoExotico.getValue() == null) {
+                        lblMsg.setText("Seleccione la especie de animal exótico");
+                        break;
+                    }
+                    if (cbSelectTutor.getValue() == null){
+                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
+                        break;
+                    }
+                    nuevaFicha = "VET" + serie;
+                    nuevaMascota = new Exotico(nuevaFicha,3,nombreMascota.getText(),
+                            edad,peso,tipoExotico.getValue());
+                    try {
+                        mascotasDAO.AgregarMascotas(nuevaMascota);
+                        serie++;
+                    } catch (PersistenciaException e) {
+                        lblMsg.setText(e.getMessage());
+                    }
+                    break;
+            }
+
+
 
         }catch (NumberFormatException e){
-            lblMsg.setText("Edad y Peso deben ser numeros validos.");
+            lblMsg.setText("Edad y peso deben ser numeros validos.");
         }
     }
 
 
     @FXML
     private void onIrRegistrarTutor(ActionEvent event) {
-        abrirStage("/cl/encargoexamendoo/Controller/egistrarTutor-view.fxml", "Registrar Tutor", event);
+        abrirStage("/cl/encargoexamendoo/RegistrarTutor-view.fxml", "Registrar Tutor", event);
     }
 
     @FXML
     private void onIrDatosTutor(ActionEvent event){
-        abrirStage("/cl/encargoexamendoo/Controller/IrDatosTutor-view.fxml", "Datos de Tutores", event);
+        abrirStage("/cl/encargoexamendoo/DatosTutor-view.fxml", "Datos de Tutores", event);
     }
 
     @FXML
     private void onIrDatosMascotas(ActionEvent event){
-        abrirStage("/cl/encargoexamendoo/Controller/IrDatosMascotas-view.fxml", "Listado de Mascotas", event);
+        abrirStage("/cl/encargoexamendoo/DatosMascota-view.fxml", "Listado de Mascotas", event);
     }
 
     private void limpiarCamposEspecificos(){
@@ -130,16 +200,18 @@ public class RegistrarMascota {
         tieneHabitatTermico.setSelected(false);
     }
 
-    private void abrirStage(String ruta, String titula, ActionEvent event) {
+    private void abrirStage(String ruta, String titulo, ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(ruta));
             Parent root = loader.load();
 
             Stage ventana = new Stage();
-            ventana.setTitle(titula);
+            ventana.setTitle(titulo);
             ventana.setScene(new Scene(root));
             Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventanaActual.hide();
             ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setResizable(false);
 
             ventana.showAndWait();
 

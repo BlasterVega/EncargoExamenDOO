@@ -9,7 +9,7 @@ import java.util.List;
 
 public class MascotasDAO implements MascotasDAOint {
     @Override
-    public List<Mascota> ListarMascotas() throws PerstistenciaException, SQLException {
+    public List<Mascota> ListarMascotas() throws PersistenciaException, SQLException {
         List<Mascota> mascotas = new ArrayList<>();
         Mascota mascota;
         String sql = "SELECT * FROM mascota;";
@@ -37,14 +37,14 @@ public class MascotasDAO implements MascotasDAOint {
                 }
             }
         } catch (SQLException sqle){
-            throw new PerstistenciaException("No se pudo listar las mascotas");
+            throw new PersistenciaException("No se pudo listar las mascotas");
 
         }
         return mascotas;
     }
 
     @Override
-    public void AgregarMascotas(Mascota mascota) throws PerstistenciaException {
+    public void AgregarMascotas(Mascota mascota) throws PersistenciaException {
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = null;
             if (mascota instanceof Perro) {
@@ -75,12 +75,12 @@ public class MascotasDAO implements MascotasDAOint {
             }
         }catch (SQLException sqle){
 
-            throw new PerstistenciaException("No se pudo agregar la mascota");
+            throw new PersistenciaException("No se pudo agregar la mascota");
 
         }
     }
     @Override
-    public void ActualizarMascota(Mascota mascota)throws PerstistenciaException {
+    public void ActualizarMascota(Mascota mascota)throws PersistenciaException {
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
@@ -103,25 +103,25 @@ public class MascotasDAO implements MascotasDAOint {
                 ps.setDouble(3, mascota.getPeso());
             }
         } catch (SQLException sqle) {
-            throw new PerstistenciaException("No se pudo actualizar la mascota");
+            throw new PersistenciaException("No se pudo actualizar la mascota");
 
         }
     }
     @Override
-    public void EliminarMascota(String codFicha)throws PerstistenciaException {
+    public void EliminarMascota(String codFicha)throws PersistenciaException {
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = con.prepareStatement("DELETE FROM mascota WHERE cod_ficha = ?;");
             ps.setString(1,codFicha);
             ps.executeUpdate();
         }catch (SQLException sqle){
-            throw new PerstistenciaException("No se pudo eliminar la mascota");
+            throw new PersistenciaException("No se pudo eliminar la mascota");
 
         }
     }
 
-    //Inserción Tutor
+    //Tutor
     @Override
-    public void InsertarTutor(Tutor tutor) throws PerstistenciaException {
+    public void InsertarTutor(Tutor tutor) throws PersistenciaException {
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
             ps = con.prepareStatement("INSERT INTO tutor(rut,nombre_completo,telefono) VALUES (?,?,?);");
@@ -130,12 +130,12 @@ public class MascotasDAO implements MascotasDAOint {
             ps.setInt(3,tutor.getTelefono());
             ps.executeUpdate();
         }catch (SQLException sqle){
-            throw new PerstistenciaException("No se pudo agregar el tutor");
+            throw new PersistenciaException("No se pudo agregar el tutor");
 
         }
     }
 
-    public List<Tutor> ListarTutores() throws PerstistenciaException {
+    public List<Tutor> ListarTutores() throws PersistenciaException {
         Statement stm = null;
         ResultSet rs = null;
         String sql = "SELECT * FROM tutor;";
@@ -150,7 +150,7 @@ public class MascotasDAO implements MascotasDAOint {
             }
         }
         catch (SQLException sqle){
-            throw new PerstistenciaException("No se pudieron listar los tutores");
+            throw new PersistenciaException("No se pudieron listar los tutores");
         }
         return tutores;
     }

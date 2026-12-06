@@ -8,7 +8,7 @@ public abstract class Mascota {
     protected double peso; //[0.1,100.0]
     protected String rut; //Foreign key de tutor
 
-    public Mascota(String codigoFicha, int tipoMascota, String nombre, int edad, double peso) {
+    public Mascota(String codigoFicha, int tipoMascota, String nombre, int edad, double peso) { //TODO agregar rut
         setTipoMascota(tipoMascota);
         setNombre(nombre);
         setEdad(edad);
