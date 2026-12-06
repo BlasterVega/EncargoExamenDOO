@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -19,7 +20,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class RegistrarTutorController {
+
     MascotasDAO mascotasDAO = new MascotasDAO();
+
     @FXML
     private Button btnRegistrarTutor;
     @FXML
@@ -33,6 +36,12 @@ public class RegistrarTutorController {
     private Button btnCancelar;
     @FXML
     private Label lblMsgad;
+    @FXML
+    private Button btnEliminarTutor;
+    @FXML
+    private Button btnActualizarTutor;
+    @FXML
+    private TableView tvTutor;
 
     @FXML
     public void initialize (){
@@ -51,7 +60,7 @@ public class RegistrarTutorController {
             return;
         }
         if (txtRutTutor.getText() == null || txtRutTutor.getText().length() != 9){
-            lblMsgad.setText("Debe ingresar el rut del tutor (sin guión).");
+            lblMsgad.setText("Debe ingresar un rut válido para el tutor (sin guión).");
             return;
         }
         if (txtTelefonoTutor.getText() == null || txtTelefonoTutor.getText().isEmpty()){
@@ -61,12 +70,15 @@ public class RegistrarTutorController {
         try{
             Tutor tutor = new Tutor(txtNombreTutor.getText(),txtRutTutor.getText(),Integer.parseInt(txtTelefonoTutor.getText()));
             mascotasDAO.InsertarTutor(tutor);
-            //TODO muestra una alerta antes de pasar al main view
+            //TODO muestra una alerta de registro exitoso antes de pasar al main view
         } catch (NumberFormatException e) {
-            lblMsgad.setText(e.getMessage());   //TODO mete la excepción de la validacion en la clase del modelo
+            lblMsgad.setText("Debe ingresar un valor numérico para el teléfono");
             return;
         } catch (PersistenciaException e) {
-            lblMsgad.setText(e.getMessage());   //TODO mete la excepción de la validacion en la clase del modelo
+            lblMsgad.setText("Ha fallado la conexión con la base de datos");
+            return;
+        } catch (IllegalArgumentException iae){
+            lblMsgad.setText(iae.getMessage());
             return;
         }
         abrirVentanaModal("/cl/encargoexamendoo/RegistrarMascota-view.fxml","Patitas Felices",event);
