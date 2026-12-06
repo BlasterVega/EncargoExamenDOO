@@ -29,7 +29,7 @@
                   <TableColumn prefWidth="158.0" text="Cantidad de Mascotas" />
               </columns>
             </TableView>
-            <Label fx:id="lblMsg" layoutY="386.0" prefHeight="29.0" prefWidth="600.0" snapToPixel="false" />
+            <Label fx:id="lblMsgad" layoutY="386.0" prefHeight="29.0" prefWidth="600.0" snapToPixel="false" />
             <Button fx:id="btnEliminarTutor" layoutX="336.0" layoutY="139.0" mnemonicParsing="false" text="Eliminar" />
             <Button fx:id="btnActualizarTutor" layoutX="469.0" layoutY="48.0" mnemonicParsing="false" text="Actualizar" />
          </children>

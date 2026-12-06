@@ -30,7 +30,7 @@ public class Tutor {
     }
 
     public void setTelefono(int telefono) {
-        if (telefono < 100000000 || telefono > 999999999) return; //TODO Alertar argumento invalido
+        if (telefono < 100000000 || telefono > 999999999) throw new IllegalArgumentException("Debe ingresar un teléfono válido");
         this.telefono = telefono;
     }
 
