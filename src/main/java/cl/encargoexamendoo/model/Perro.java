@@ -17,7 +17,11 @@ public class Perro extends Mascota implements CuidadosEspeciales{
     }
 
     public void setTamanio(String tamanio) {
-        if (tamanio == null || !tamanio.equalsIgnoreCase("Pequeño") || !tamanio.equalsIgnoreCase("Mediano") || !tamanio.equalsIgnoreCase("Grande")) return; //TODO alerta o mensaje en label
+        if (tamanio == null || (!tamanio.equalsIgnoreCase("Pequeño")
+                && !tamanio.equalsIgnoreCase("Mediano")
+                && !tamanio.equalsIgnoreCase("Grande"))) {
+            return;
+        }
         this.tamanio = tamanio;
     }
 

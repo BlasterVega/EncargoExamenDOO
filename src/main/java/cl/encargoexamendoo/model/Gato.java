@@ -12,7 +12,9 @@ public class Gato extends Mascota implements CuidadosEspeciales {
     }
 
     public void setTipoPelaje(String tipoPelaje) {
-        if (tipoPelaje == null || !tipoPelaje.equalsIgnoreCase("Corto") || !tipoPelaje.equalsIgnoreCase("Largo") || !tipoPelaje.equalsIgnoreCase("Sin pelo")) return; //TODO alerta o mensaje en label
+        if (tipoPelaje == null || (!tipoPelaje.equalsIgnoreCase("Corto") && !tipoPelaje.equalsIgnoreCase("Largo") && !tipoPelaje.equalsIgnoreCase("Sin pelo"))) {
+            return;
+        }
         this.tipoPelaje = tipoPelaje;
     }
 

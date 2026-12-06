@@ -19,6 +19,7 @@ import java.io.IOException;
 public class RegistrarMascotaController {
     private int serie = 1000; //TODO cambiar por valor maximo presente en las fichas
     MascotasDAO mascotasDAO = new MascotasDAO();
+    private Mascota mascotaEnEdicion = null;
 
     @FXML private ComboBox<String> tipoMascotas;
     @FXML private TextField nombreMascota;
@@ -88,7 +89,7 @@ public class RegistrarMascotaController {
         if (tipo == null || nombre.isBlank()
                 || edadMascotas.getText().isBlank()
                 || pesoMascotas.getText().isBlank()
-                || tutorSeleccionado == null){
+                || (mascotaEnEdicion == null && tutorSeleccionado == null)){
             lblMsg.setText("Ingresar los datos de la mascota.");
             return;
         }
@@ -106,86 +107,78 @@ public class RegistrarMascotaController {
                 lblMsg.setText("El peso debe ser mayor a 0.");
                 return;
             }
+            if ("Perro".equalsIgnoreCase(tipo)) {
+                if (razaPerro.getText() == null || razaPerro.getText().trim().isBlank()) {
+                    lblMsg.setText("Escriba la raza del perro.");
+                    return;
+                }
+                if (tamanioPerro.getValue() == null) {
+                    lblMsg.setText("Debe seleccionar el tamaño del perro.");
+                    return;
+                }
+            } else if ("Gato".equalsIgnoreCase(tipo)) {
+                if (pelajeGato.getValue() == null) {
+                    lblMsg.setText("Debe seleccionar el pelaje del gato.");
+                    return;
+                }
+            } else if ("Exótico".equalsIgnoreCase(tipo)) {
+                if (tipoExotico.getValue() == null) {
+                    lblMsg.setText("Seleccione la especie de animal exótico.");
+                    return;
+                }
+            }
 
-            String nuevaFicha;
-            Mascota nuevaMascota;
-            switch (tipo){
-                case "Perro":
-                    if (razaPerro.getText() == null || razaPerro.getText().trim().isBlank()){
-                        lblMsg.setText("Escriba la raza del perro.");
-                        break;
-                    }
+            if (mascotaEnEdicion != null) {
+                mascotaEnEdicion.setNombre(nombre);
+                mascotaEnEdicion.setEdad(edad);
+                mascotaEnEdicion.setPeso(peso);
+                if (cbSelectEstado.getValue() != null) {
+                    mascotaEnEdicion.setEstado(cbSelectEstado.getValue());
+                }
 
-                    if (tamanioPerro.getValue() == null) {
-                        lblMsg.setText("Debe seleccionar el tamaño del perro.");
-                        break;
-                    }
-                    if (cbSelectTutor.getValue() == null){
-                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
-                        break;
-                    }
-                    nuevaFicha = "VET" + serie;
-                    nuevaMascota = new Perro(nuevaFicha,1,nombreMascota.getText(),
-                            edad,peso,cbSelectEstado.getValue(),
-                            razaPerro.getText(),tamanioPerro.getValue());
-                    try {
-                        AsociarMascotaConTutor(nuevaMascota,tutorSeleccionado);
-                        mascotasDAO.AgregarMascotas(nuevaMascota);
-                        serie++;
-                    } catch (PersistenciaException e) {
-                        lblMsg.setText(e.getMessage());
-                    }
-                    break;
-                case "Gato":
-                    if (pelajeGato.getValue() == null){
-                        lblMsg.setText("Debe seleccionar el pelaje del gato.");
-                        break;
-                    }
-                    if (cbSelectTutor.getValue() == null){
-                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
-                        break;
-                    }
-                    nuevaFicha = "VET" + serie;
-                    nuevaMascota = new Gato(nuevaFicha,2,nombreMascota.getText(),
-                            edad,peso,cbSelectEstado.getValue(),
-                            pelajeGato.getValue(),ckTieneChip.isPressed());
-                    try {
-                        AsociarMascotaConTutor(nuevaMascota, tutorSeleccionado);
-                        mascotasDAO.AgregarMascotas(nuevaMascota);
-                        serie++;
-                    } catch (PersistenciaException e) {
-                        lblMsg.setText(e.getMessage());
-                    }
-                    break;
-                case "Exótico":
-                    if (tipoExotico.getValue() == null) {
-                        lblMsg.setText("Seleccione la especie de animal exótico");
-                        break;
-                    }
-                    if (cbSelectTutor.getValue() == null){
-                        lblMsg.setText("Debe seleccionar un tutor para la mascota.");
-                        break;
-                    }
-                    nuevaFicha = "VET" + serie;
-                    nuevaMascota = new Exotico(nuevaFicha,3,nombreMascota.getText(),
-                            edad,peso,cbSelectEstado.getValue(),tipoExotico.getValue());
-                    try {
-                        AsociarMascotaConTutor(nuevaMascota,tutorSeleccionado);
-                        mascotasDAO.AgregarMascotas(nuevaMascota);
-                        serie++;
-                    } catch (PersistenciaException e) {
-                        lblMsg.setText(e.getMessage());
-                        break;
-                    }
+                if (mascotaEnEdicion instanceof Perro perro) {
+                    perro.setRaza(razaPerro.getText().trim());
+                    perro.setTamanio(tamanioPerro.getValue());
+                } else if (mascotaEnEdicion instanceof Gato gato) {
+                    gato.setTipoPelaje(pelajeGato.getValue());
+                    gato.setTieneChip(ckTieneChip.isSelected());
+                } else if (mascotaEnEdicion instanceof Exotico exotico) {
+                    exotico.setEspecie(tipoExotico.getValue());
+                    exotico.setHabitatTermico(tieneHabitatTermico.isSelected());
+                }
+
+                mascotasDAO.ActualizarMascota(mascotaEnEdicion);
+                mascotaEnEdicion = null;
+                abrirStage("/cl/encargoexamendoo/DatosMascota-view.fxml", "Listado de Mascotas", event);
+                return;
+            }
+
+            String nuevaFicha = "VET" + serie;
+            Mascota nuevaMascota = switch (tipo) {
+                case "Perro" -> new Perro(nuevaFicha, 1, nombre, edad, peso,
+                        cbSelectEstado.getValue(), razaPerro.getText().trim(), tamanioPerro.getValue());
+                case "Gato" -> new Gato(nuevaFicha, 2, nombre, edad, peso,
+                        cbSelectEstado.getValue(), pelajeGato.getValue(), ckTieneChip.isSelected());
+                case "Exótico" -> new Exotico(nuevaFicha, 3, nombre, edad, peso,
+                        cbSelectEstado.getValue(), tipoExotico.getValue());
+                default -> null;
+            };
+
+            if (nuevaMascota != null) {
+                AsociarMascotaConTutor(nuevaMascota, tutorSeleccionado);
+                mascotasDAO.AgregarMascotas(nuevaMascota);
+                serie++;
+                lblMsg.setText("Mascota registrada correctamente (" + nuevaFicha + ").");
             }
         }catch (NumberFormatException e){
             lblMsg.setText("Edad y peso deben ser numeros validos.");
+        }catch (PersistenciaException e){
+            lblMsg.setText("Error de base de datos: " + e.getMessage());
         }
     }
     public void AsociarMascotaConTutor(Mascota mascota,Tutor tutor){
-        try {
-            tutor.getMascotas().add(mascota);
-        } catch (ArrayIndexOutOfBoundsException e){
+        mascota.setRut(tutor.getRut());
+        if (tutor.getCantMascota() >= 3) {
             lblMsg.setText("Excede la capacidad máxima de mascotas del tutor");
         }
     }
@@ -233,4 +226,35 @@ public class RegistrarMascotaController {
         }
     }
 
+    public void cargarMascotaParaEditar(Mascota mascota) {
+        this.mascotaEnEdicion = mascota;
+
+        if (mascota instanceof Perro) {
+            tipoMascotas.setValue("Perro");
+        } else if (mascota instanceof Gato) {
+            tipoMascotas.setValue("Gato");
+        } else if (mascota instanceof Exotico) {
+            tipoMascotas.setValue("Exótico");
+        }
+
+        nombreMascota.setText(mascota.getNombre());
+        edadMascotas.setText(String.valueOf(mascota.getEdad()));
+        pesoMascotas.setText(String.valueOf(mascota.getPeso()));
+        cbSelectEstado.setValue(mascota.getEstado());
+
+        if (mascota instanceof Perro perro) {
+            razaPerro.setText(perro.getRaza());
+            tamanioPerro.setValue(perro.getTamanio());
+        } else if (mascota instanceof Gato gato) {
+            pelajeGato.setValue(gato.getTipoPelaje());
+            ckTieneChip.setSelected(gato.isTieneChip());
+        } else if (mascota instanceof Exotico exotico) {
+            tipoExotico.setValue(exotico.getEspecie());
+            tieneHabitatTermico.setSelected(exotico.isHabitatTermico());
+        }
+
+        tipoMascotas.setDisable(true);
+        cbSelectTutor.setDisable(true);
+        btnRegistrar.setText("Guardar Cambios");
+    }
 }

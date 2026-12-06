@@ -14,7 +14,8 @@ public abstract class Mascota {
     protected List<String> estados = Arrays.asList("Ingresado","En tratamiento","De alta","Entregado");
     protected String rut; //Foreign key de tutor
 
-    public Mascota(String codigoFicha, int tipoMascota, String nombre, int edad, double peso, String estado) { //TODO agregar rut
+    public Mascota(String codigoFicha, int tipoMascota, String nombre, int edad, double peso, String estado) {
+        setCodigoFicha(codigoFicha);
         setTipoMascota(tipoMascota);
         setNombre(nombre);
         setEdad(edad);
@@ -31,8 +32,11 @@ public abstract class Mascota {
     }
 
     public void setEstado(String estado) {
-        if(estado == null) this.estado = "Ingresado";
-        if(!estados.contains(estado)) return; //TODO alertar argumento invalido
+        if (estado == null) {
+            this.estado = "Ingresado";
+            return;
+        }
+        if (!estados.contains(estado)) return;
         this.estado = estado;
     }
 

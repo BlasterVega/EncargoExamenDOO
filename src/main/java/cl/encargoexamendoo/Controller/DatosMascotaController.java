@@ -2,6 +2,7 @@ package cl.encargoexamendoo.Controller;
 
 
 import cl.encargoexamendoo.dao.MascotasDAO;
+import cl.encargoexamendoo.dao.PersistenciaException;
 import cl.encargoexamendoo.model.Exotico;
 import cl.encargoexamendoo.model.Gato;
 import cl.encargoexamendoo.model.Mascota;
@@ -131,6 +132,27 @@ public class DatosMascotaController {
             return;
         }
         lblMsg.setText("Editando ficha: " + seleccionada.getCodigoFicha());
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/encargoexamendoo/RegistrarMascota-view.fxml"));
+            Parent root = loader.load();
+
+            RegistrarMascotaController controller = loader.getController();
+            controller.cargarMascotaParaEditar(seleccionada);
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Editar Mascota - " + seleccionada.getCodigoFicha());
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.setResizable(false);
+            nuevaVentana.show();
+
+            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventanaActual.hide();
+
+        }catch (IOException e){
+            lblMsg.setText("Error al abrir la vista de edición.");
+            e.printStackTrace();
+        }
     }
 
     @FXML
