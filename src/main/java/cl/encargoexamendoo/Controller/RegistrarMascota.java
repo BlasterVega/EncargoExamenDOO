@@ -25,7 +25,7 @@ public class RegistrarMascota {
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
     @FXML private ComboBox<Tutor> cbSelectTutor;
-    @FXML private ComboBox<String> cbSelectEstado;
+    @FXML private ComboBox<String> cbSelectEstado;  //Si ves esto está bien
     @FXML private Label lblMsg;
 
     @FXML private GridPane gpPerro;
