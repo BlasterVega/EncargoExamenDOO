@@ -1,9 +1,18 @@
 package cl.encargoexamendoo.Controller;
 
+import cl.encargoexamendoo.model.Tutor;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class MainController {
 
@@ -12,7 +21,7 @@ public class MainController {
     @FXML private TextField nombreMascota;
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
-    @FXML private ComboBox<Object> cbSelectTutor; // Reemplaza Object por tu clase Tutor
+    @FXML private ComboBox<Tutor> cbSelectTutor;
     @FXML private Label lbMsg;
 
     // Campos de Tipo
@@ -44,8 +53,6 @@ public class MainController {
         tamanioPerro.getItems().addAll("Pequeño", "Mediano", "Grande");
         pelajeGato.getItems().addAll("Corto", "Largo", "Sin pelo");
         tipoExotico.getItems().addAll("Ave", "Reptil", "Roedor");
-
-        // Escucha el cambio de especie y activa solo su GridPane (RF6)
         tiposMascotas.valueProperty().addListener((obs, anterior, seleccionado) -> {
             limpiarCamposEspecificos();
             mostrarPanelSegunTipo(seleccionado);
@@ -83,7 +90,7 @@ public class MainController {
                 return;
             }
 
-            // Aquí instancias Perro, Gato o Exotico según 'tipo' y llamas a tu repositorio
+
             lbMsg.setText("Mascota '" + nombre + "' (" + tipo + ") lista para guardar.");
 
         } catch (NumberFormatException e) {
@@ -93,18 +100,20 @@ public class MainController {
 
     @FXML
     private void onIrRegistrarTutor(ActionEvent event) {
-        // Abrir vista de registro de tutor
+
+        abrirVentanaModal("/cl/encargoexamendoo/RegistrarTutor-view.fxml", "Registrar Tutor", event);
     }
 
     @FXML
     private void onIrDatosTutor(ActionEvent event) {
-        // Abrir vista de listado/datos de tutores
+        abrirVentanaModal("/cl/encargoexamendoo/DatosTutor-view.fxml", "Datos de Tutores", event);
     }
 
     @FXML
     private void onIrDatosMascotas(ActionEvent event) {
-        // Abrir vista de listado/tabla de mascotas
+        abrirVentanaModal("/cl/encargoexamendoo/DatosMascotas-view.fxml", "Listado de Mascotas", event);
     }
+
 
     private void limpiarCamposEspecificos() {
         // Limpiar datos de Perro
@@ -118,5 +127,25 @@ public class MainController {
         // Limpiar datos de Exótico
         tipoExotico.getSelectionModel().clearSelection();
         tieneHabitatTermico.setSelected(false);
+    }
+
+    private void abrirVentanaModal(String rutaFxml, String titulo, ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle(titulo);
+            nuevaVentana.setScene(new Scene(root));
+            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            nuevaVentana.initOwner(ventanaActual);
+            nuevaVentana.initModality(Modality.WINDOW_MODAL);
+
+            nuevaVentana.showAndWait();
+
+        } catch (IOException e) {
+            lbMsg.setText("Error al cargar vista: " + rutaFxml);
+            e.printStackTrace();
+        }
     }
 }
