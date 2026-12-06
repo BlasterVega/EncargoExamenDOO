@@ -11,11 +11,16 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 
@@ -140,9 +145,24 @@ public class DatosMascotaController {
     }
 
     @FXML
-    private void  onVolverVistaPrincipal(ActionEvent event){
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
+    private void  onVolverVistaPrincipal(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/encargoexamendoo/RegistrarMascota-view.fxml"));
+            Parent root = loader.load();
 
+            Stage ventana = new Stage();
+            ventana.setTitle("Clinica Patitas Felices");
+            ventana.setScene(new Scene(root));
+            Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventanaActual.close();
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setResizable(false);
+
+            ventana.show();
+
+        }catch (IOException e){
+            lblMsg.setText("Error al cargar vista: " + "/cl/encargoexamendoo/RegistrarMascota-view.fxml");
+            e.printStackTrace();
+        }
+    }
 }
