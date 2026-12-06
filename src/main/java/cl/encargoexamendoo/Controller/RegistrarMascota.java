@@ -25,6 +25,7 @@ public class RegistrarMascota {
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
     @FXML private ComboBox<Tutor> cbSelectTutor;
+    @FXML private ComboBox<String> cbSelectEstado;
     @FXML private Label lblMsg;
 
     @FXML private GridPane gpPerro;
@@ -53,6 +54,7 @@ public class RegistrarMascota {
         tamanioPerro.getItems().addAll("Pequeño", "Mediano", "Grande");
         pelajeGato.getItems().addAll("Corto", "Largo", "Sin pelo");
         tipoExotico.getItems().addAll("Ave", "Reptil", "Roedor");
+        cbSelectEstado.getItems().addAll("Ingresado","En tratamiento","De alta","Entregado");
         tipoMascotas.valueProperty().addListener((obs, anterior, seleccionado) -> {
             limpiarCamposEspecificos();
             mostrarPanelSegunTipo(seleccionado);
@@ -118,7 +120,8 @@ public class RegistrarMascota {
                     }
                     nuevaFicha = "VET" + serie;
                     nuevaMascota = new Perro(nuevaFicha,1,nombreMascota.getText(),
-                            edad,peso,razaPerro.getText(),tamanioPerro.getValue());
+                            edad,peso,cbSelectEstado.getValue(),
+                            razaPerro.getText(),tamanioPerro.getValue());
                     try {
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
@@ -137,7 +140,8 @@ public class RegistrarMascota {
                     }
                     nuevaFicha = "VET" + serie;
                     nuevaMascota = new Gato(nuevaFicha,2,nombreMascota.getText(),
-                            edad,peso,pelajeGato.getValue(),ckTieneChip.isPressed());
+                            edad,peso,cbSelectEstado.getValue(),
+                            pelajeGato.getValue(),ckTieneChip.isPressed());
                     try {
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
@@ -156,7 +160,7 @@ public class RegistrarMascota {
                     }
                     nuevaFicha = "VET" + serie;
                     nuevaMascota = new Exotico(nuevaFicha,3,nombreMascota.getText(),
-                            edad,peso,tipoExotico.getValue());
+                            edad,peso,cbSelectEstado.getValue(),tipoExotico.getValue());
                     try {
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
@@ -209,11 +213,11 @@ public class RegistrarMascota {
             ventana.setTitle(titulo);
             ventana.setScene(new Scene(root));
             Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            ventanaActual.hide();
+            ventanaActual.close();
             ventana.initModality(Modality.WINDOW_MODAL);
             ventana.setResizable(false);
 
-            ventana.showAndWait();
+            ventana.show();
 
         }catch (IOException e){
             lblMsg.setText("Error al cargar vista: " + ruta);

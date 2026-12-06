@@ -82,11 +82,11 @@ public class RegistrarTutorController {
             nuevaVentana.setTitle(titulo);
             nuevaVentana.setScene(new Scene(root));
             Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            ventanaActual.hide();
+            ventanaActual.close();
             nuevaVentana.initOwner(ventanaActual);
             nuevaVentana.initModality(Modality.WINDOW_MODAL);
 
-            nuevaVentana.showAndWait();
+            nuevaVentana.show();
             //test commit
         } catch (IOException e) {
             lblMsgad.setText("Error al cargar vista: " + rutaFXML);

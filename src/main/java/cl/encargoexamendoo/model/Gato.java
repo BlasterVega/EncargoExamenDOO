@@ -5,8 +5,8 @@ public class Gato extends Mascota implements CuidadosEspeciales {
     private boolean tieneChip;
     private final double TARIFABASE = 22000; //+5k si pelaje es largo
 
-    public Gato(String codigoFicha, int tipoMascota, String nombre, int edad, double peso, String tipoPelaje, boolean tieneChip) {
-        super(codigoFicha, tipoMascota, nombre, edad, peso);
+    public Gato(String codigoFicha, int tipoMascota, String nombre, int edad, double peso, String estado, String tipoPelaje, boolean tieneChip) {
+        super(codigoFicha, tipoMascota, nombre, edad, peso, estado);
         setTipoPelaje(tipoPelaje);
         setTieneChip(tieneChip);
     }

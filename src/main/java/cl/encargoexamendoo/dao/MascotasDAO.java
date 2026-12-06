@@ -20,19 +20,21 @@ public class MascotasDAO implements MascotasDAOint {
                 if (rs.getInt("tipo_mascota") == 1){      //TODO conviene tener una columna para el tipo de mascota pq tiene que existir el objeto para usar instanceof
                     mascota = new Perro(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),rs.getDouble("peso"),
-                            rs.getString("raza"),rs.getString("tamanio"));
+                            rs.getString("estado"),rs.getString("raza"),rs.getString("tamanio"));
                     mascotas.add(mascota);
                 }
                 if (rs.getInt("tipo_mascota") == 2){
                     mascota = new Gato(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),rs.getDouble("peso"),
-                            rs.getString("tipo_pelaje"),rs.getBoolean("chip")?true:false);
+                            rs.getString("estado"),rs.getString("tipo_pelaje"),
+                            rs.getBoolean("chip"));
                     mascotas.add(mascota);
                 }
                 if (rs.getInt("tipo_mascota") == 3){
                     mascota = new Exotico(rs.getString("cod_ficha"),rs.getInt("tipo_mascota"),
                             rs.getString("nombre"),rs.getInt("edad"),
-                            rs.getDouble("peso"),rs.getString("especie"));
+                            rs.getDouble("peso"),rs.getString("estado"),
+                            rs.getString("especie"));
                     mascotas.add(mascota);
                 }
             }
