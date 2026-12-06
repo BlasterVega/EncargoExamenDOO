@@ -71,4 +71,12 @@ public abstract class Mascota {
     public String getRut() {
         return rut;
     }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setRut(String rut) {
+        this.rut = rut;
+    }
 }

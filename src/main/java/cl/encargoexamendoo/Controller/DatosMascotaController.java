@@ -21,6 +21,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Optional;
 
 
@@ -52,13 +53,14 @@ public class DatosMascotaController {
     MascotasDAO mascotasDAO = new MascotasDAO();
 
     @FXML
-    public void initialize() {
+    public void initialize(){
         configurarColumnas();
+        cargarMascotasBD();
         tvDatosMascotas.setItems(datosMascotas);
     }
 
     private void configurarColumnas() {
-        clCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        clCodigo.setCellValueFactory(new PropertyValueFactory<>("codigoFicha"));
         clNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         clEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
         clPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
@@ -146,30 +148,45 @@ public class DatosMascotaController {
 
         Optional<ButtonType> resultado = confirm.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            datosMascotas.remove(seleccionada);
-            lblMsg.setText("Mascota eliminada correctamente.");
+            try {
+                mascotasDAO.EliminarMascota(seleccionada.getCodigoFicha());
+                datosMascotas.remove(seleccionada);
+                lblMsg.setText("Mascota eliminada correctamente.");
+            } catch (Exception e) {
+                lblMsg.setText("Error al eliminar mascota: " + e.getMessage());
+            }
         }
     }
 
     @FXML
     private void  onVolverVistaPrincipal(ActionEvent event) {
+        abrirVentanaModal("/cl/encargoexamendoo/RegistrarMascota-view.fxml", "Clinica Patitas Felices", event);
+    }
+
+    private void abrirVentanaModal(String rutaFXML, String titulo, ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/encargoexamendoo/RegistrarMascota-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFXML));
             Parent root = loader.load();
 
-            Stage ventana = new Stage();
-            ventana.setTitle("Clinica Patitas Felices");
-            ventana.setScene(new Scene(root));
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle(titulo);
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.setResizable(false);
+            nuevaVentana.show();
+
             Stage ventanaActual = (Stage) ((Node) event.getSource()).getScene().getWindow();
             ventanaActual.close();
-            ventana.initModality(Modality.WINDOW_MODAL);
-            ventana.setResizable(false);
-
-            ventana.show();
-
-        }catch (IOException e){
-            lblMsg.setText("Error al cargar vista: " + "/cl/encargoexamendoo/RegistrarMascota-view.fxml");
+        } catch (IOException e) {
+            lblMsg.setText("Error al cargar vista: " + rutaFXML);
             e.printStackTrace();
+        }
+    }
+
+    private void cargarMascotasBD() {
+        try {
+            datosMascotas.setAll(mascotasDAO.ListarMascotas());
+        } catch (Exception e) {
+            lblMsg.setText("Error al cargar mascotas: " + e.getMessage());
         }
     }
 }

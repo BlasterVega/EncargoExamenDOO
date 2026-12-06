@@ -106,7 +106,7 @@ public class RegistrarTutorController {
         try{
             Tutor tutor = new Tutor(txtNombreTutor.getText(),txtRutTutor.getText(),Integer.parseInt(txtTelefonoTutor.getText()));
             mascotasDAO.InsertarTutor(tutor);
-            //TODO muestra una alerta de registro exitoso antes de pasar al main view
+
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Registro Exitoso");
             alerta.setHeaderText(null);

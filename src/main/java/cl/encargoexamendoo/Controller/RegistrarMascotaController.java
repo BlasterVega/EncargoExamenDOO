@@ -24,8 +24,8 @@ public class RegistrarMascotaController {
     @FXML private TextField nombreMascota;
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
-    @FXML private ComboBox<String> cbSelectTutor;
-    @FXML private ComboBox<String> cbSelectEstado;  //Si ves esto está bien
+    @FXML private ComboBox<Tutor> cbSelectTutor;
+    @FXML private ComboBox<String> cbSelectEstado;
     @FXML private Label lblMsg;
 
     @FXML private GridPane gpPerro;
@@ -53,8 +53,14 @@ public class RegistrarMascotaController {
         tamanioPerro.getItems().addAll("Pequeño", "Mediano", "Grande");
         pelajeGato.getItems().addAll("Corto", "Largo", "Sin pelo");
         tipoExotico.getItems().addAll("Ave", "Reptil", "Roedor");
-        cbSelectTutor.getItems().addAll(//TODO crea un método que itere por los tutores, obtenga sus nombres, y los almacene en una lista para agregarla acá)
         cbSelectEstado.getItems().addAll("Ingresado","En tratamiento","De alta","Entregado");
+
+        try {
+            cbSelectTutor.getItems().addAll(mascotasDAO.ListarTutores());
+        }catch (Exception e){
+            lblMsg.setText("Error al cargar Tutores." + e.getMessage());
+        }
+
         tipoMascotas.valueProperty().addListener((obs, anterior, seleccionado) -> {
             limpiarCamposEspecificos();
             mostrarPanelSegunTipo(seleccionado);
@@ -76,13 +82,13 @@ public class RegistrarMascotaController {
 
     @FXML
     private void onMascotaRegistro(ActionEvent event){
+        Tutor tutorSeleccionado = cbSelectTutor.getValue();
         String tipo = tipoMascotas.getValue();
         String nombre = nombreMascota.getText().trim();
         if (tipo == null || nombre.isBlank()
                 || edadMascotas.getText().isBlank()
                 || pesoMascotas.getText().isBlank()
-                /*|| tutor == null*/){
-
+                || tutorSeleccionado == null){
             lblMsg.setText("Ingresar los datos de la mascota.");
             return;
         }
@@ -123,6 +129,7 @@ public class RegistrarMascotaController {
                             edad,peso,cbSelectEstado.getValue(),
                             razaPerro.getText(),tamanioPerro.getValue());
                     try {
+                        AsociarMascotaConTutor(nuevaMascota,tutorSeleccionado);
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
                     } catch (PersistenciaException e) {
@@ -143,6 +150,7 @@ public class RegistrarMascotaController {
                             edad,peso,cbSelectEstado.getValue(),
                             pelajeGato.getValue(),ckTieneChip.isPressed());
                     try {
+                        AsociarMascotaConTutor(nuevaMascota, tutorSeleccionado);
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
                     } catch (PersistenciaException e) {
@@ -162,7 +170,7 @@ public class RegistrarMascotaController {
                     nuevaMascota = new Exotico(nuevaFicha,3,nombreMascota.getText(),
                             edad,peso,cbSelectEstado.getValue(),tipoExotico.getValue());
                     try {
-                        AsociarMascotaConTutor(nuevaMascota,cbSelectTutor.getValue());
+                        AsociarMascotaConTutor(nuevaMascota,tutorSeleccionado);
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
                     } catch (PersistenciaException e) {

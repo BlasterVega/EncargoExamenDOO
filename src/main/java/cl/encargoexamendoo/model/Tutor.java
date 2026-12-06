@@ -57,4 +57,9 @@ public class Tutor {
     public void setCantMascota(int cantMascota) {
         this.cantMascota = cantMascota;
     }
+
+    @Override
+    public String toString() {
+        return this.nombre;
+    }
 }
