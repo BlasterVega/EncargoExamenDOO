@@ -37,8 +37,8 @@ public class RegistrarTutorController {
     @FXML private Label lblMsg;
 
     @FXML private TableView<Tutor> tvTutor;
-    @FXML private TableColumn<Tutor, String> clNombreTutor;
     @FXML private TableColumn<Tutor, String> clRutTutor;
+    @FXML private TableColumn<Tutor, String> clNombreTutor;
     @FXML private TableColumn<Tutor, Integer> clTelefonoTutor;
     @FXML private TableColumn<Tutor, Integer> clCantMascotaTutor;
 
@@ -47,22 +47,23 @@ public class RegistrarTutorController {
     @FXML
     public void initialize (){
         configurarColumnas();
-        tvTutor.setItems(listaTutores);
         cargarTutoresDesdeBD();
+        tvTutor.setItems(listaTutores);
+
 
         tvTutor.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
             if (seleccionado != null) {
                 tutorSeleccionado = seleccionado;
-                txtNombreTutor.setText(seleccionado.getNombreCompleto());
                 txtRutTutor.setText(seleccionado.getRut());
+                txtNombreTutor.setText(seleccionado.getNombre());
                 txtRutTutor.setDisable(true);
                 txtTelefonoTutor.setText(String.valueOf(seleccionado.getTelefono()));
             }
         });
     }
     private void configurarColumnas() {
-        clNombreTutor.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         clRutTutor.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        clNombreTutor.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         clTelefonoTutor.setCellValueFactory(new PropertyValueFactory<>("telefono"));
 
         clCantMascotaTutor.setCellValueFactory(cell -> {
@@ -109,7 +110,7 @@ public class RegistrarTutorController {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Registro Exitoso");
             alerta.setHeaderText(null);
-            alerta.setContentText("El tutor " + tutor.getNombreCompleto() + " fue registrado correctamente.");
+            alerta.setContentText("El tutor " + tutor.getNombre() + " fue registrado correctamente.");
             alerta.showAndWait();
 
             cerrarVentanaActual(event);
@@ -139,7 +140,7 @@ public class RegistrarTutorController {
         }
 
         try {
-            tutorSeleccionado.setNombreCompleto(txtNombreTutor.getText().trim());
+            tutorSeleccionado.setNombre(txtNombreTutor.getText().trim());
             tutorSeleccionado.setTelefono(Integer.parseInt(txtTelefonoTutor.getText().trim()));
             mascotasDAO.ActualizarTutor(tutorSeleccionado);
             tvTutor.refresh();
@@ -160,7 +161,7 @@ public class RegistrarTutorController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar Eliminación");
         confirmacion.setHeaderText(null);
-        confirmacion.setContentText("¿Seguro que desea eliminar al tutor " + tutorSeleccionado.getNombreCompleto() + "?");
+        confirmacion.setContentText("¿Seguro que desea eliminar al tutor " + tutorSeleccionado.getNombre() + "?");
 
         Optional<ButtonType> resultado = confirmacion.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {

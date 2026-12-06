@@ -126,9 +126,9 @@ public class MascotasDAO implements MascotasDAOint {
     public void InsertarTutor(Tutor tutor) throws PersistenciaException {
         PreparedStatement ps = null;
         try (Connection con = ConnectDB.getConnection()){
-            ps = con.prepareStatement("INSERT INTO tutor(rut,nombre_completo,telefono) VALUES (?,?,?);");
+            ps = con.prepareStatement("INSERT INTO tutor(rut,nombre_tutor,telefono,cantidad_mascotas) VALUES (?,?,?,0);");
             ps.setString(1,tutor.getRut());
-            ps.setString(2,tutor.getNombreCompleto());
+            ps.setString(2,tutor.getNombre());
             ps.setInt(3,tutor.getTelefono());
             ps.executeUpdate();
         }catch (SQLException sqle){
@@ -139,10 +139,10 @@ public class MascotasDAO implements MascotasDAOint {
 
     @Override
     public boolean ActualizarTutor(Tutor tutor) throws PersistenciaException {
-        String sql = "UPDATE tutor SET nombre_completo = ?,  telefono = ?, cantMascota = ?  WHERE rut = ?";
+        String sql = "UPDATE tutor SET nombre_completo = ?,telefono = ?  WHERE rut = ?";
         try (Connection con = ConnectDB.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, tutor.getNombreCompleto());
+            ps.setString(1, tutor.getNombre());
             ps.setInt(2, tutor.getTelefono());
             ps.setInt(3,tutor.getCantMascota());
             ps.setString(4, tutor.getRut());
@@ -169,7 +169,7 @@ public class MascotasDAO implements MascotasDAOint {
             stm = con.createStatement();
             rs = stm.executeQuery(sql);
             while (rs.next()){
-                tutor = new Tutor(rs.getString("rut"),rs.getString("nombre_completo"),rs.getInt("telefono"));
+                tutor = new Tutor(rs.getString("rut"),rs.getString("nombre_tutor"),rs.getInt("telefono"));
                 tutores.add(tutor);
             }
         }

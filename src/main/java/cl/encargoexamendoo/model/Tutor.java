@@ -7,16 +7,20 @@ import cl.encargoexamendoo.model.*;
 
 public class Tutor {
     private String rut;
-    private String nombreCompleto;
+    private String nombre;
     private int telefono;
     private int cantMascota = 0;
     private final List<Mascota> mascotas;
 
-    public Tutor(String rut, String nombreCompleto, int telefono) {
+    public Tutor(String rut, String nombre, int telefono) {
         setRut(rut);
-        setNombreCompleto(nombreCompleto);
+        setNombre(nombre);
         setTelefono(telefono);
         mascotas = Arrays.asList(new Mascota[3]);
+    }
+
+    public List<Mascota> getMascotas() {
+        return mascotas;
     }
 
     public void setRut(String rut) {
@@ -24,9 +28,9 @@ public class Tutor {
         this.rut = rut;
     }
 
-    public void setNombreCompleto(String nombreCompleto) {
-        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) return; //TODO Alertar argumento invalido
-        this.nombreCompleto = nombreCompleto;
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) return; //TODO Alertar argumento invalido
+        this.nombre = nombre;
     }
 
     public void setTelefono(int telefono) {
@@ -38,8 +42,8 @@ public class Tutor {
         return rut;
     }
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
+    public String getNombre() {
+        return nombre;
     }
 
     public int getTelefono() {

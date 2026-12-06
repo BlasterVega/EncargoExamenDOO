@@ -24,7 +24,7 @@ public class RegistrarMascotaController {
     @FXML private TextField nombreMascota;
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
-    @FXML private ComboBox<Tutor> cbSelectTutor;
+    @FXML private ComboBox<String> cbSelectTutor;
     @FXML private ComboBox<String> cbSelectEstado;  //Si ves esto está bien
     @FXML private Label lblMsg;
 
@@ -53,6 +53,7 @@ public class RegistrarMascotaController {
         tamanioPerro.getItems().addAll("Pequeño", "Mediano", "Grande");
         pelajeGato.getItems().addAll("Corto", "Largo", "Sin pelo");
         tipoExotico.getItems().addAll("Ave", "Reptil", "Roedor");
+        cbSelectTutor.getItems().addAll(//TODO crea un método que itere por los tutores, obtenga sus nombres, y los almacene en una lista para agregarla acá)
         cbSelectEstado.getItems().addAll("Ingresado","En tratamiento","De alta","Entregado");
         tipoMascotas.valueProperty().addListener((obs, anterior, seleccionado) -> {
             limpiarCamposEspecificos();
@@ -161,15 +162,23 @@ public class RegistrarMascotaController {
                     nuevaMascota = new Exotico(nuevaFicha,3,nombreMascota.getText(),
                             edad,peso,cbSelectEstado.getValue(),tipoExotico.getValue());
                     try {
+                        AsociarMascotaConTutor(nuevaMascota,cbSelectTutor.getValue());
                         mascotasDAO.AgregarMascotas(nuevaMascota);
                         serie++;
                     } catch (PersistenciaException e) {
                         lblMsg.setText(e.getMessage());
+                        break;
                     }
-                    break;
             }
         }catch (NumberFormatException e){
             lblMsg.setText("Edad y peso deben ser numeros validos.");
+        }
+    }
+    public void AsociarMascotaConTutor(Mascota mascota,Tutor tutor){
+        try {
+            tutor.getMascotas().add(mascota);
+        } catch (ArrayIndexOutOfBoundsException e){
+            lblMsg.setText("Excede la capacidad máxima de mascotas del tutor");
         }
     }
 
