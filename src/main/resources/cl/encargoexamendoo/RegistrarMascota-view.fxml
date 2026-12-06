@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="462.0" prefWidth="647.0" styleClass="root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.RegistrarMascota">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="462.0" prefWidth="647.0" styleClass="root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.RegistrarMascotaController">
    <top>
       <Label prefHeight="43.0" prefWidth="754.0" text="Clinica Veterinaria &quot;Patitas Felices&quot;" BorderPane.alignment="CENTER">
          <font>
@@ -142,8 +142,8 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label prefHeight="18.0" prefWidth="318.0" text="Registrar Tutor" />
-                        <Label prefHeight="18.0" prefWidth="282.0" text="Datos Mascotas" GridPane.rowIndex="1" />
+                        <Label prefHeight="18.0" prefWidth="318.0" text="Tutores" />
+                        <Label prefHeight="18.0" prefWidth="282.0" text="Mascotas" GridPane.rowIndex="1" />
                         <Button fx:id="irRegistrarTutor" alignment="CENTER" mnemonicParsing="false" onAction="#onIrRegistrarTutor" prefHeight="35.0" prefWidth="9.0" text="Ir" textAlignment="JUSTIFY" GridPane.columnIndex="1" />
                         <Button fx:id="irDatosMascotas" alignment="CENTER" mnemonicParsing="false" onAction="#onIrDatosMascotas" text="Ir" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                      </children>

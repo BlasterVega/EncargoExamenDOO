@@ -26,7 +26,7 @@ import java.util.Optional;
 
 public class DatosMascotaController {
     @FXML
-    private TableView<Mascota> tblMascotas;
+    private TableView<Mascota> tvDatosMascotas;
     @FXML private TableColumn<Mascota, String> clCodigo;
     @FXML private TableColumn<Mascota, String> clNombre;
     @FXML private TableColumn<Mascota, Integer> clEdad;
@@ -42,8 +42,6 @@ public class DatosMascotaController {
     @FXML private Label lblMsg;
 
     @FXML
-    private TableView tvDatosMascotas;
-    @FXML
     private Button btnEliminarMascota;
     @FXML
     private Button btnActualizarMascota;
@@ -56,7 +54,7 @@ public class DatosMascotaController {
     @FXML
     public void initialize() {
         configurarColumnas();
-        tblMascotas.setItems(datosMascotas);
+        tvDatosMascotas.setItems(datosMascotas);
     }
 
     private void configurarColumnas() {
@@ -125,7 +123,7 @@ public class DatosMascotaController {
 
     @FXML
     private void onActualizarMascotas(ActionEvent event){
-        Mascota seleccionada = tblMascotas.getSelectionModel().getSelectedItem();
+        Mascota seleccionada = tvDatosMascotas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             lblMsg.setText("Selecciona una mascota de la tabla para actualizar.");
             return;
@@ -135,7 +133,7 @@ public class DatosMascotaController {
 
     @FXML
     private void onEliminarMascota(ActionEvent event){
-        Mascota seleccionada = tblMascotas.getSelectionModel().getSelectedItem();
+        Mascota seleccionada = tvDatosMascotas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
             lblMsg.setText("Debe Seleccionar una Mascota para Eliminar. ");
             return;

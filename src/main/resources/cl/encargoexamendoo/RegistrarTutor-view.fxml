@@ -23,15 +23,15 @@
             <Button fx:id="btnCancelar" layoutX="474.0" layoutY="139.0" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
             <TableView fx:id="tvTutor" layoutY="186.0" prefHeight="177.0" prefWidth="600.0">
               <columns>
-                <TableColumn prefWidth="194.3999969959259" text="Nombre" />
-                <TableColumn minWidth="0.0" prefWidth="107.19999694824219" text="Rut" />
-                  <TableColumn prefWidth="137.20001220703125" text="Telefono" />
-                  <TableColumn prefWidth="158.0" text="Cantidad de Mascotas" />
+                <TableColumn fx:id="clNombreTutor" prefWidth="194.3999969959259" text="Nombre" />
+                <TableColumn fx:id="clRutTutor" minWidth="0.0" prefWidth="107.19999694824219" text="Rut" />
+                  <TableColumn fx:id="clTelefonoTutor" prefWidth="137.20001220703125" text="Telefono" />
+                  <TableColumn fx:id="clCantMascotaTutor" prefWidth="158.0" text="Cantidad de Mascotas" />
               </columns>
             </TableView>
-            <Label fx:id="lblMsgad" layoutY="386.0" prefHeight="29.0" prefWidth="600.0" snapToPixel="false" />
-            <Button fx:id="btnEliminarTutor" layoutX="336.0" layoutY="139.0" mnemonicParsing="false" text="Eliminar" />
-            <Button fx:id="btnActualizarTutor" layoutX="469.0" layoutY="48.0" mnemonicParsing="false" text="Actualizar" />
+            <Label fx:id="lblMsg" layoutY="386.0" prefHeight="29.0" prefWidth="600.0" snapToPixel="false" />
+            <Button fx:id="btnEliminarTutor" layoutX="336.0" layoutY="139.0" mnemonicParsing="false" onAction="#onEliminarTutor" text="Eliminar" />
+            <Button fx:id="btnActualizarTutor" layoutX="469.0" layoutY="48.0" mnemonicParsing="false" onAction="#onActualizarTutor" text="Actualizar" />
          </children>
       </Pane>
    </bottom>

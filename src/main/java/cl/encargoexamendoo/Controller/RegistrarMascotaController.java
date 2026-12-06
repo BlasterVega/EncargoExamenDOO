@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class RegistrarMascota {
+public class RegistrarMascotaController {
     private int serie = 1000; //TODO cambiar por valor maximo presente en las fichas
     MascotasDAO mascotasDAO = new MascotasDAO();
 
@@ -168,9 +168,6 @@ public class RegistrarMascota {
                     }
                     break;
             }
-
-
-
         }catch (NumberFormatException e){
             lblMsg.setText("Edad y peso deben ser numeros validos.");
         }
