@@ -58,7 +58,7 @@ public class RegistrarTutorController {
             nuevaVentana.initModality(Modality.WINDOW_MODAL);
 
             nuevaVentana.showAndWait();
-
+            //test commit
         } catch (IOException e) {
             lblMsgad.setText("Error al cargar vista: " + rutaFXML);
             e.printStackTrace();
