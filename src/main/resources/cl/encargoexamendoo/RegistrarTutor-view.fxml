@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass=".root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.RegistrarTutorController">
-   <right>
+   <bottom>
       <Pane prefHeight="407.0" prefWidth="601.0" BorderPane.alignment="CENTER">
          <children>
             <TextField fx:id="txtNombreTutor" layoutX="132.0" layoutY="58.0" />
@@ -16,7 +16,7 @@
             <Label layoutX="18.0" layoutY="148.0" text="Telefono" />
             <Button fx:id="btnRegistrarTutor" layoutX="360.0" layoutY="139.0" mnemonicParsing="false" onAction="#onRegistarTutor" text="Registrar" />
             <Button fx:id="btnCancelar" layoutX="474.0" layoutY="139.0" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
-            <TableView layoutX="32.0" layoutY="186.0" prefHeight="200.0" prefWidth="380.0">
+            <TableView layoutY="186.0" prefHeight="200.0" prefWidth="380.0">
               <columns>
                 <TableColumn prefWidth="75.0" text="Nombre" />
                 <TableColumn prefWidth="75.0" text="Rut" />
@@ -24,7 +24,8 @@
                   <TableColumn prefWidth="151.0" text="Cantidad de Mascotas" />
               </columns>
             </TableView>
+            <Label fx:id="lblMesgad" layoutX="391.0" layoutY="359.0" prefHeight="17.0" prefWidth="0.0" />
          </children>
       </Pane>
-   </right>
+   </bottom>
 </BorderPane>
