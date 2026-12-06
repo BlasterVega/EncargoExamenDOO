@@ -44,7 +44,6 @@ public class RegistrarMascota {
     @FXML private Button btnRegistrar;
 
     @FXML private Button irRegistrarTutor;
-    @FXML private Button irDatosTutor;
     @FXML private Button irDatosMascotas;
 
 
@@ -65,7 +64,7 @@ public class RegistrarMascota {
     private void mostrarPanelSegunTipo(String tipo){
         configurarGrid(gpPerro, "Perro".equalsIgnoreCase(tipo));
         configurarGrid(gpGato, "Gato".equalsIgnoreCase(tipo));
-        configurarGrid(gpExotico,"Exotico".equalsIgnoreCase(tipo));
+        configurarGrid(gpExotico,"Exótico".equalsIgnoreCase(tipo));
     }
 
     private void configurarGrid(GridPane gridPane, boolean activo){
@@ -181,11 +180,6 @@ public class RegistrarMascota {
     @FXML
     private void onIrRegistrarTutor(ActionEvent event) {
         abrirStage("/cl/encargoexamendoo/RegistrarTutor-view.fxml", "Registrar Tutor", event);
-    }
-
-    @FXML
-    private void onIrDatosTutor(ActionEvent event){
-        abrirStage("/cl/encargoexamendoo/DatosTutor-view.fxml", "Datos de Tutores", event);
     }
 
     @FXML
