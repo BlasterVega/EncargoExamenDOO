@@ -22,6 +22,14 @@ public abstract class Mascota {
         setEstado(estado);
     }
 
+    public String getCodigoFicha() {
+        return codigoFicha;
+    }
+
+    public void setCodigoFicha(String codigoFicha) {
+        this.codigoFicha = codigoFicha;
+    }
+
     public void setEstado(String estado) {
         if(estado == null) this.estado = "Ingresado";
         if(!estados.contains(estado)) return; //TODO alertar argumento invalido
