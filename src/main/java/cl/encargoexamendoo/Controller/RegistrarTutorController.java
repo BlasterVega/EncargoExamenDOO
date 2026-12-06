@@ -17,6 +17,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 
+import javax.swing.*;
 import java.io.IOException;
 
 public class RegistrarTutorController {
@@ -82,6 +83,13 @@ public class RegistrarTutorController {
             return;
         }
         abrirVentanaModal("/cl/encargoexamendoo/RegistrarMascota-view.fxml","Patitas Felices",event);
+    }
+
+    public void onActualizarTutor (ActionEvent event){
+
+    }
+    public void onEliminarTutor (ActionEvent event){
+
     }
 
     private void abrirVentanaModal(String rutaFXML, String titulo, ActionEvent event) {

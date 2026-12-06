@@ -41,6 +41,15 @@ public class DatosMascotaController {
 
     @FXML private Label lblMsg;
 
+    @FXML
+    private TableView tvDatosMascotas;
+    @FXML
+    private Button btnEliminarMascota;
+    @FXML
+    private Button btnActualizarMascota;
+    @FXML
+    private Button btnVolverVista;
+
     private static final ObservableList<Mascota> datosMascotas = FXCollections.observableArrayList();
     MascotasDAO mascotasDAO = new MascotasDAO();
 
