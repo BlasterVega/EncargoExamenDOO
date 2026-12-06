@@ -91,6 +91,7 @@ public class RegistrarTutorController {
 
     @FXML
     public void onRegistarTutor (ActionEvent event) {
+
         if (txtNombreTutor.getText() == null || txtNombreTutor.getText().trim().isEmpty()){
             lblMsg.setText("Debe ingresar el nombre del tutor.");
             return;
@@ -104,7 +105,7 @@ public class RegistrarTutorController {
             return;
         }
         try{
-            Tutor tutor = new Tutor(txtNombreTutor.getText(),txtRutTutor.getText(),Integer.parseInt(txtTelefonoTutor.getText()));
+            Tutor tutor = new Tutor(txtRutTutor.getText(),txtNombreTutor.getText(),Integer.parseInt(txtTelefonoTutor.getText()));
             mascotasDAO.InsertarTutor(tutor);
 
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
