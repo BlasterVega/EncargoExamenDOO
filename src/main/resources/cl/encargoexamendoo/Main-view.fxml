@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="462.0" prefWidth="647.0" styleClass=".root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="462.0" prefWidth="647.0" styleClass="root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.MainController">
    <top>
       <Label prefHeight="43.0" prefWidth="754.0" text="Clinica Veterinaria &quot;Patitas Felices&quot;" BorderPane.alignment="CENTER">
          <font>
@@ -51,15 +51,15 @@
                         <Label prefHeight="18.0" prefWidth="183.0" text="Nombre" GridPane.rowIndex="1" />
                         <Label prefHeight="18.0" prefWidth="165.0" text="Edad" GridPane.rowIndex="2" />
                         <Label prefHeight="18.0" prefWidth="194.0" text="Peso" GridPane.rowIndex="3" />
-                        <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <TextField prefHeight="37.0" prefWidth="148.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <ComboBox prefHeight="40.0" prefWidth="244.0" promptText="Selecione Mascota" GridPane.columnIndex="1" />
+                        <TextField fx:id="nombreMascota" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="edadMascotas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="pesoMascotas" prefHeight="37.0" prefWidth="148.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="tiposMascotas" prefHeight="40.0" prefWidth="244.0" promptText="Selecione Mascota" GridPane.columnIndex="1" />
                      </children>
                   </GridPane>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
-                        <GridPane fx:id="gpPerro" visible="false">
+                        <GridPane fx:id="gpPerro" disable="true" visible="false">
                           <columnConstraints>
                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -71,11 +71,11 @@
                            <children>
                               <Label prefHeight="18.0" prefWidth="200.0" text="Raza" />
                               <Label prefHeight="18.0" prefWidth="210.0" text="Tamaño" GridPane.rowIndex="1" />
-                              <TextField GridPane.columnIndex="1" />
-                              <ComboBox prefHeight="40.0" prefWidth="191.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <TextField fx:id="razaPerro" GridPane.columnIndex="1" />
+                              <ComboBox fx:id="tamanioPerro" prefHeight="40.0" prefWidth="191.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                            </children>
                         </GridPane>
-                        <GridPane fx:id="gpGato">
+                        <GridPane fx:id="gpGato" disable="true" visible="false">
                           <columnConstraints>
                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -86,32 +86,33 @@
                           </rowConstraints>
                            <children>
                               <Label prefHeight="18.0" prefWidth="246.0" text="Tipo Pelaje " />
-                              <Label text="Label" GridPane.rowIndex="1" />
-                              <ComboBox prefHeight="40.0" prefWidth="208.0" promptText="Selecione Pelaje" GridPane.columnIndex="1" />
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                 <children>
-                                    <CheckBox mnemonicParsing="false" text="Si">
-                                       <HBox.margin>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                       </HBox.margin>
-                                    </CheckBox>
-                                    <CheckBox mnemonicParsing="false" text="No">
-                                       <HBox.margin>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                       </HBox.margin>
-                                    </CheckBox>
-                                 </children>
-                                 <GridPane.margin>
-                                    <Insets top="1.0" />
-                                 </GridPane.margin>
-                              </HBox>
+                              <Label text="Tiene Chip?" GridPane.rowIndex="1" />
+                              <ComboBox fx:id="pelajeGato" prefHeight="40.0" prefWidth="208.0" promptText="Selecione Pelaje" GridPane.columnIndex="1" />
+                              <CheckBox fx:id="ckTieneChip" mnemonicParsing="false" text="Si" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                        <GridPane fx:id="gpExotico" disable="true" visible="false">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label prefHeight="18.0" prefWidth="193.0" text="Tipo de Exotico" />
+                              <ComboBox fx:id="tipoExotico" prefHeight="40.0" prefWidth="332.0" promptText="Selecione Exotico" GridPane.columnIndex="1" />
+                              <Label prefHeight="18.0" prefWidth="225.0" text="Requiere Habitat Termico?" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="tieneHabitatTermico" mnemonicParsing="false" text="Si" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                            </children>
                         </GridPane>
                      </children>
                   </StackPane>
                   <HBox alignment="CENTER_RIGHT" prefHeight="30.0" prefWidth="288.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Registrar">
+                        <ComboBox fx:id="cbSelectTutor" prefHeight="40.0" prefWidth="229.0" promptText="Seleccione Tutor" />
+                        <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="96.0" text="Registrar">
                            <opaqueInsets>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </opaqueInsets>
@@ -142,9 +143,9 @@
                         <Label prefHeight="18.0" prefWidth="318.0" text="Registrar Tutor" />
                         <Label prefHeight="18.0" prefWidth="243.0" text="Datos Tutor" GridPane.rowIndex="1" />
                         <Label prefHeight="18.0" prefWidth="282.0" text="Datos Mascotas" GridPane.rowIndex="2" />
-                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="35.0" prefWidth="9.0" text="Ir" textAlignment="JUSTIFY" GridPane.columnIndex="1" />
-                        <Button alignment="CENTER" mnemonicParsing="false" text="Ir" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Button alignment="CENTER" mnemonicParsing="false" text="Ir" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Button fx:id="irRegistrarTutor" alignment="CENTER" mnemonicParsing="false" prefHeight="35.0" prefWidth="9.0" text="Ir" textAlignment="JUSTIFY" GridPane.columnIndex="1" />
+                        <Button fx:id="irDatosTutor" alignment="CENTER" mnemonicParsing="false" text="Ir" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Button fx:id="irDatosMascotas" alignment="CENTER" mnemonicParsing="false" text="Ir" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
