@@ -1,11 +1,148 @@
 package cl.encargoexamendoo.Controller;
 
+
 import cl.encargoexamendoo.dao.MascotasDAO;
+import cl.encargoexamendoo.model.Exotico;
+import cl.encargoexamendoo.model.Gato;
 import cl.encargoexamendoo.model.Mascota;
+import cl.encargoexamendoo.model.Perro;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+
+import java.util.Optional;
+
 
 public class DatosMascotaController {
+    @FXML
+    private TableView<Mascota> tblMascotas;
+    @FXML private TableColumn<Mascota, String> clCodigo;
+    @FXML private TableColumn<Mascota, String> clNombre;
+    @FXML private TableColumn<Mascota, Integer> clEdad;
+    @FXML private TableColumn<Mascota, Double> clPeso;
+
+    @FXML private TableColumn<Mascota, String> clRaza;
+    @FXML private TableColumn<Mascota, String> clTamanio;
+    @FXML private TableColumn<Mascota, String> clTipoPelo;
+    @FXML private TableColumn<Mascota, String> clChip;
+    @FXML private TableColumn<Mascota, String> clTipoExotico;
+    @FXML private TableColumn<Mascota, String> clHabitatTermico;
+
+    @FXML private Label lblMsg;
+
     private static final ObservableList<Mascota> datosMascotas = FXCollections.observableArrayList();
     MascotasDAO mascotasDAO = new MascotasDAO();
+
+    @FXML
+    public void initialize() {
+        configurarColumnas();
+        tblMascotas.setItems(datosMascotas);
+    }
+
+    private void configurarColumnas() {
+        clCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        clNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        clEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
+        clPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
+
+        clRaza.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue();
+            if (mascota instanceof Perro perro){
+                return new SimpleStringProperty(perro.getRaza());
+            }
+            return new SimpleStringProperty( "/");
+        });
+
+        clTamanio.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue();
+            if (mascota instanceof Perro perro){
+                return new SimpleStringProperty(perro.getTamanio());
+            }
+            return new SimpleStringProperty( "/");
+        });
+
+
+        clTipoPelo.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue();
+            if (mascota instanceof Gato gato){
+                return new SimpleStringProperty(gato.getTipoPelaje());
+            }
+            return new SimpleStringProperty( "/");
+        });
+        clChip.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue();
+            if (mascota instanceof Gato gato){
+                if (gato.isTieneChip()){
+                    return new SimpleStringProperty("Si");
+                }else {
+                    return new SimpleStringProperty("No");
+                }
+            }
+            return new SimpleStringProperty( "/");
+        });
+
+
+        clTipoExotico.setCellValueFactory(cell -> {
+           Mascota mascota = cell.getValue();
+           if (mascota instanceof Exotico exotico){
+               return new SimpleStringProperty(exotico.getEspecie());
+           }
+           return new SimpleStringProperty("/");
+        });
+
+        clHabitatTermico.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue();
+            if (mascota instanceof Exotico exotico){
+                if (exotico.isHabitatTermico()){
+                    return new SimpleStringProperty("Si");
+                }else {
+                    return new SimpleStringProperty("No");
+                }
+            }
+            return new SimpleStringProperty("—");
+        });
+    }
+
+    @FXML
+    private void onActualizarMascotas(ActionEvent event){
+        Mascota seleccionada = tblMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblMsg.setText("Selecciona una mascota de la tabla para actualizar.");
+            return;
+        }
+        lblMsg.setText("Editando ficha: " + seleccionada.getCodigoFicha());
+    }
+
+    @FXML
+    private void onEliminarMascota(ActionEvent event){
+        Mascota seleccionada = tblMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblMsg.setText("Debe Seleccionar una Mascota para Eliminar. ");
+            return;
+        }
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirmar eliminación");
+        confirm.setHeaderText(null);
+        confirm.setContentText("¿Seguro que deseas eliminar a " + seleccionada.getNombre() + " (" + seleccionada.getCodigoFicha() + ")?");
+
+        Optional<ButtonType> resultado = confirm.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            datosMascotas.remove(seleccionada);
+            lblMsg.setText("Mascota eliminada correctamente.");
+        }
+    }
+
+    @FXML
+    private void  onVolverVistaPrincipal(ActionEvent event){
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
 }

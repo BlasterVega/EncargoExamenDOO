@@ -10,8 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="873.0" styleClass=".root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.DatosMascotaController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="873.0" styleClass="root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.DatosMascotaController">
    <center>
       <HBox prefHeight="322.0" prefWidth="646.0" BorderPane.alignment="CENTER">
          <children>
@@ -21,15 +20,15 @@
                      <children>
                         <VBox alignment="CENTER" prefHeight="108.0" prefWidth="942.0">
                            <children>
-                              <Button mnemonicParsing="false" text="Volver Vista Principal" />
+                              <Button fx:id="btnVolverVista" mnemonicParsing="false" onAction="#onVolverVistaPrincipal" text="Volver Vista Principal" />
                               <HBox alignment="CENTER" prefHeight="74.0" prefWidth="414.0">
                                  <children>
-                                    <Button mnemonicParsing="false" text="Actualizar">
+                                    <Button fx:id="btnActualizarMascota" mnemonicParsing="false" onAction="#onActualizarMascotas" text="Actualizar">
                                        <HBox.margin>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </HBox.margin>
                                     </Button>
-                                    <Button mnemonicParsing="false" text="Eliminar">
+                                    <Button fx:id="btnEliminaMascota" mnemonicParsing="false" onAction="#onEliminarMascota" text="Eliminar">
                                        <HBox.margin>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </HBox.margin>
@@ -43,18 +42,18 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <TableView prefHeight="298.0" prefWidth="601.0">
+                  <TableView fx:id="tvDatoMascota" prefHeight="298.0" prefWidth="601.0">
                     <columns>
-                      <TableColumn prefWidth="107.20001077651978" text="Codigo Ficha" />
-                        <TableColumn prefWidth="65.59998321533203" text="Nombre" />
-                        <TableColumn prefWidth="53.60003662109375" text="Edad" />
-                        <TableColumn prefWidth="60.79998779296875" text="Peso" />
-                        <TableColumn prefWidth="79.20001220703125" text="Raza" />
-                        <TableColumn prefWidth="86.4000244140625" text="Tamaño" />
-                        <TableColumn prefWidth="86.4000244140625" text="Tipo Pelo" />
-                        <TableColumn prefWidth="86.4000244140625" text="Chip" />
-                        <TableColumn prefWidth="110.39996337890625" text="TIpo de Exotico" />
-                        <TableColumn prefWidth="109.5999755859375" text="Habitat Termico" />
+                      <TableColumn fx:id="clCodigo" prefWidth="107.20001077651978" text="Codigo Ficha" />
+                        <TableColumn fx:id="clNombre" prefWidth="65.59998321533203" text="Nombre" />
+                        <TableColumn fx:id="clEdad" prefWidth="53.60003662109375" text="Edad" />
+                        <TableColumn fx:id="clPeso" prefWidth="60.79998779296875" text="Peso" />
+                        <TableColumn fx:id="clRaza" prefWidth="79.20001220703125" text="Raza" />
+                        <TableColumn fx:id="clTamanio" prefWidth="86.4000244140625" text="Tamaño" />
+                        <TableColumn fx:id="clTipoPelo" prefWidth="86.4000244140625" text="Tipo Pelo" />
+                        <TableColumn fx:id="clChip" prefWidth="86.4000244140625" text="Chip" />
+                        <TableColumn fx:id="clTipoExotico" prefWidth="110.39996337890625" text="TIpo de Exotico" />
+                        <TableColumn fx:id="clHabitatTermico" prefWidth="109.5999755859375" text="Habitat Termico" />
                     </columns>
                   </TableView>
                </children>

@@ -16,4 +16,8 @@ public interface MascotasDAOint  {
     void EliminarMascota (String cod) throws PersistenciaException;
 
     void InsertarTutor(Tutor tutor) throws PersistenciaException;
+
+    boolean ActualizarTutor(Tutor tutor)throws PersistenciaException;
+
+    void EliminarTutor(String rut) throws PersistenciaException;
 }

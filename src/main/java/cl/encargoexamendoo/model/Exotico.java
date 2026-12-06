@@ -15,6 +15,14 @@ public class Exotico extends Mascota implements CuidadosEspeciales{
         this.especie = especie;
     }
 
+    public boolean isHabitatTermico() {
+        return habitatTermico;
+    }
+
+    public void setHabitatTermico(boolean habitatTermico) {
+        this.habitatTermico = habitatTermico;
+    }
+
     public String getEspecie() {
         return especie;
     }

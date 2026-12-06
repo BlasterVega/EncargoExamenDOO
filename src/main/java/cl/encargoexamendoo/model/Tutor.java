@@ -9,6 +9,7 @@ public class Tutor {
     private String rut;
     private String nombreCompleto;
     private int telefono;
+    private int cantMascota = 0;
     private final List<Mascota> mascotas;
 
     public Tutor(String rut, String nombreCompleto, int telefono) {
@@ -45,4 +46,11 @@ public class Tutor {
         return telefono;
     }
 
+    public int getCantMascota() {
+        return cantMascota;
+    }
+
+    public void setCantMascota(int cantMascota) {
+        this.cantMascota = cantMascota;
+    }
 }

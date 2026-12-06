@@ -137,6 +137,28 @@ public class MascotasDAO implements MascotasDAOint {
         }
     }
 
+    @Override
+    public boolean ActualizarTutor(Tutor tutor) throws PersistenciaException {
+        String sql = "UPDATE tutor SET nombre_completo = ?,  telefono = ?, cantMascota = ?  WHERE rut = ?";
+        try (Connection con = ConnectDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, tutor.getNombreCompleto());
+            ps.setInt(2, tutor.getTelefono());
+            ps.setInt(3,tutor.getCantMascota());
+            ps.setString(4, tutor.getRut());
+            ps.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se Puedo conectar la Base de Dato. ", e);
+        }
+    }
+
+    @Override
+    public void EliminarTutor(String rut) throws PersistenciaException {
+
+    }
+
     public List<Tutor> ListarTutores() throws PersistenciaException {
         Statement stm = null;
         ResultSet rs = null;
