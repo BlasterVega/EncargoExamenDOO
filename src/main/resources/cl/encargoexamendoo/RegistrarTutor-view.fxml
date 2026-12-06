@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.RegistrarTutorController" styleClass=".root" stylesheets="@Estilo.css"/>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass=".root" stylesheets="@Estilo.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.encargoexamendoo.Controller.RegistrarTutorController">
+   <right>
+      <Pane prefHeight="407.0" prefWidth="601.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="txtNombreTutor" layoutX="132.0" layoutY="58.0" />
+            <TextField fx:id="txtRutTutor" layoutX="132.0" layoutY="99.0" />
+            <TextField fx:id="txtTelefonoTutor" layoutX="132.0" layoutY="141.0" />
+            <Label layoutX="249.0" layoutY="14.0" text="Registrar Tutor" />
+            <Label layoutX="20.0" layoutY="65.0" text="Nombre" />
+            <Label layoutX="20.0" layoutY="106.0" text="Rut" />
+            <Label layoutX="18.0" layoutY="148.0" text="Telefono" />
+            <Button fx:id="btnRegistrarTutor" layoutX="360.0" layoutY="139.0" mnemonicParsing="false" onAction="#onRegistarTutor" text="Registrar" />
+            <Button fx:id="btnCancelar" layoutX="474.0" layoutY="139.0" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
+            <TableView layoutX="32.0" layoutY="186.0" prefHeight="200.0" prefWidth="380.0">
+              <columns>
+                <TableColumn prefWidth="75.0" text="Nombre" />
+                <TableColumn prefWidth="75.0" text="Rut" />
+                  <TableColumn prefWidth="75.0" text="Telefono" />
+                  <TableColumn prefWidth="151.0" text="Cantidad de Mascotas" />
+              </columns>
+            </TableView>
+         </children>
+      </Pane>
+   </right>
+</BorderPane>

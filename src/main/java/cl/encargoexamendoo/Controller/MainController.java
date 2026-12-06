@@ -21,7 +21,7 @@ public class MainController {
     @FXML private TextField nombreMascota;
     @FXML private TextField edadMascotas;
     @FXML private TextField pesoMascotas;
-    @FXML private ComboBox<Tutor> cbSelectTutor; //testing
+    @FXML private ComboBox<Tutor> cbSelectTutor;
     @FXML private Label lbMsg;
 
     // Campos de Tipo
