@@ -83,4 +83,10 @@ public abstract class Mascota {
     public void setRut(String rut) {
         this.rut = rut;
     }
+
+    public abstract double generarFichaMedica();
+
+    public double getCostoConsulta() {
+        return generarFichaMedica();
+    }
 }

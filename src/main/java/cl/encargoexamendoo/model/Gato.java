@@ -30,8 +30,9 @@ public class Gato extends Mascota implements CuidadosEspeciales {
         return tieneChip;
     }
 
+    @Override
     public double generarFichaMedica() {
-        if (getTipoPelaje().equalsIgnoreCase("Largo")) return TARIFABASE + 5000;
+        if ("Largo".equalsIgnoreCase(getTipoPelaje())) return TARIFABASE + 5000;
         return TARIFABASE;
     }
 }
