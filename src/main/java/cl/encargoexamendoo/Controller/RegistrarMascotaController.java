@@ -17,7 +17,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class RegistrarMascotaController {
-    private int serie = 1000; //TODO cambiar por valor maximo presente en las fichas
+    private int serie = 1000;
     MascotasDAO mascotasDAO = new MascotasDAO();
     private Mascota mascotaEnEdicion = null;
 
@@ -39,14 +39,13 @@ public class RegistrarMascotaController {
     @FXML private ComboBox<String> pelajeGato;
     @FXML private CheckBox ckTieneChip;
 
-    @FXML private ComboBox<String> tipoExotico; //TODO no es visible
-    @FXML private CheckBox tieneHabitatTermico; //TODO no es visible
+    @FXML private ComboBox<String> tipoExotico;
+    @FXML private CheckBox tieneHabitatTermico;
 
     @FXML private Button btnRegistrar;
 
     @FXML private Button irRegistrarTutor;
     @FXML private Button irDatosMascotas;
-
 
     @FXML
     public void initialize() {
@@ -54,12 +53,13 @@ public class RegistrarMascotaController {
         tamanioPerro.getItems().addAll("Pequeño", "Mediano", "Grande");
         pelajeGato.getItems().addAll("Corto", "Largo", "Sin pelo");
         tipoExotico.getItems().addAll("Ave", "Reptil", "Roedor");
-        cbSelectEstado.getItems().addAll("Ingresado","En tratamiento","De alta","Entregado");
+        cbSelectEstado.getItems().addAll("Ingresado", "En tratamiento", "De alta", "Entregado");
 
         try {
             cbSelectTutor.getItems().addAll(mascotasDAO.ListarTutores());
-        }catch (Exception e){
-            lblMsg.setText("Error al cargar Tutores." + e.getMessage());
+            serie = mascotasDAO.obtenerCodigo();
+        } catch (Exception e) {
+            lblMsg.setText("Error al cargar Tutores: " + e.getMessage());
         }
 
         tipoMascotas.valueProperty().addListener((obs, anterior, seleccionado) -> {
@@ -68,28 +68,27 @@ public class RegistrarMascotaController {
         });
     }
 
-
-    private void mostrarPanelSegunTipo(String tipo){
+    private void mostrarPanelSegunTipo(String tipo) {
         configurarGrid(gpPerro, "Perro".equalsIgnoreCase(tipo));
         configurarGrid(gpGato, "Gato".equalsIgnoreCase(tipo));
-        configurarGrid(gpExotico,"Exótico".equalsIgnoreCase(tipo));
+        configurarGrid(gpExotico, "Exótico".equalsIgnoreCase(tipo));
     }
 
-    private void configurarGrid(GridPane gridPane, boolean activo){
+    private void configurarGrid(GridPane gridPane, boolean activo) {
         gridPane.setVisible(activo);
         gridPane.setManaged(activo);
         gridPane.setDisable(!activo);
     }
 
     @FXML
-    private void onMascotaRegistro(ActionEvent event){
+    private void onMascotaRegistro(ActionEvent event) {
         Tutor tutorSeleccionado = cbSelectTutor.getValue();
         String tipo = tipoMascotas.getValue();
         String nombre = nombreMascota.getText().trim();
         if (tipo == null || nombre.isBlank()
                 || edadMascotas.getText().isBlank()
                 || pesoMascotas.getText().isBlank()
-                || (mascotaEnEdicion == null && tutorSeleccionado == null)){
+                || (mascotaEnEdicion == null && tutorSeleccionado == null)) {
             lblMsg.setText("Ingresar los datos de la mascota.");
             return;
         }
@@ -98,15 +97,16 @@ public class RegistrarMascotaController {
             int edad = Integer.parseInt(edadMascotas.getText().trim());
             double peso = Double.parseDouble(pesoMascotas.getText().trim());
 
-            if (edad < 0){
+            if (edad < 0) {
                 lblMsg.setText("La edad no puede ser negativa.");
                 return;
             }
 
-            if (peso <= 0){
+            if (peso <= 0) {
                 lblMsg.setText("El peso debe ser mayor a 0.");
                 return;
             }
+
             if ("Perro".equalsIgnoreCase(tipo)) {
                 if (razaPerro.getText() == null || razaPerro.getText().trim().isBlank()) {
                     lblMsg.setText("Escriba la raza del perro.");
@@ -165,24 +165,29 @@ public class RegistrarMascotaController {
             };
 
             if (nuevaMascota != null) {
-                AsociarMascotaConTutor(nuevaMascota, tutorSeleccionado);
+                if (!AsociarMascotaConTutor(nuevaMascota, tutorSeleccionado)) {
+                    return;
+                }
                 mascotasDAO.AgregarMascotas(nuevaMascota);
+                tutorSeleccionado.setCantMascota(tutorSeleccionado.getCantMascota() + 1);
                 serie++;
                 lblMsg.setText("Mascota registrada correctamente (" + nuevaFicha + ").");
             }
-        }catch (NumberFormatException e){
-            lblMsg.setText("Edad y peso deben ser numeros validos.");
-        }catch (PersistenciaException e){
+        } catch (NumberFormatException e) {
+            lblMsg.setText("Edad y peso deben ser números válidos.");
+        } catch (PersistenciaException e) {
             lblMsg.setText("Error de base de datos: " + e.getMessage());
         }
     }
-    public void AsociarMascotaConTutor(Mascota mascota,Tutor tutor){
-        mascota.setRut(tutor.getRut());
-        if (tutor.getCantMascota() >= 3) {
-            lblMsg.setText("Excede la capacidad máxima de mascotas del tutor");
-        }
-    }
 
+    public boolean AsociarMascotaConTutor(Mascota mascota, Tutor tutor) {
+        if (tutor.getCantMascota() >= 3) {
+            lblMsg.setText("Excede la capacidad máxima de mascotas del tutor (máximo 3).");
+            return false;
+        }
+        mascota.setRut(tutor.getRut());
+        return true;
+    }
 
     @FXML
     private void onIrRegistrarTutor(ActionEvent event) {
@@ -190,11 +195,11 @@ public class RegistrarMascotaController {
     }
 
     @FXML
-    private void onIrDatosMascotas(ActionEvent event){
+    private void onIrDatosMascotas(ActionEvent event) {
         abrirStage("/cl/encargoexamendoo/DatosMascota-view.fxml", "Listado de Mascotas", event);
     }
 
-    private void limpiarCamposEspecificos(){
+    private void limpiarCamposEspecificos() {
         razaPerro.clear();
         tamanioPerro.getSelectionModel().clearSelection();
 
@@ -220,7 +225,7 @@ public class RegistrarMascotaController {
 
             ventana.show();
 
-        }catch (IOException e){
+        } catch (IOException e) {
             lblMsg.setText("Error al cargar vista: " + ruta);
             e.printStackTrace();
         }

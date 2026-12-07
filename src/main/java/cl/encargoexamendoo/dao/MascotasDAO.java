@@ -104,30 +104,48 @@ public class MascotasDAO implements MascotasDAOint {
 
     @Override
     public void ActualizarMascota(Mascota mascota)throws PersistenciaException {
-        PreparedStatement ps = null;
-        try (Connection con = ConnectDB.getConnection()){
-            ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
-            if (mascota instanceof Perro){
-                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso,raza,tamanio) SET nombre = ?,edad = ?, peso = ?,raza = ?,tamanio = ?;");
-                ps.setString(1, mascota.getNombre());
-                ps.setInt(2, mascota.getEdad());
-                ps.setDouble(3, mascota.getPeso());
+        try (Connection con = ConnectDB.getConnection()) {
+            if (mascota instanceof Perro perro) {
+                String sql = "UPDATE mascota SET nombre = ?, edad = ?, peso = ?, estado = ?, raza = ?, tamanio = ? WHERE cod_ficha = ?;";
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, perro.getNombre());
+                    ps.setInt(2, perro.getEdad());
+                    ps.setDouble(3, perro.getPeso());
+                    ps.setString(4, perro.getEstado());
+                    ps.setString(5, perro.getRaza());
+                    ps.setString(6, perro.getTamanio());
+                    ps.setString(7, perro.getCodigoFicha());
+                    ps.executeUpdate();
+                }
+            } else if (mascota instanceof Gato gato) {
+                String sql = "UPDATE mascota SET nombre = ?, edad = ?, peso = ?, estado = ?, tipo_pelaje = ?, chip = ? WHERE cod_ficha = ?;";
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, gato.getNombre());
+                    ps.setInt(2, gato.getEdad());
+                    ps.setDouble(3, gato.getPeso());
+                    ps.setString(4, gato.getEstado());
+                    ps.setString(5, gato.getTipoPelaje());
+                    ps.setBoolean(6, gato.isTieneChip());
+                    ps.setString(7, gato.getCodigoFicha());
+                    ps.executeUpdate();
+                }
+            } else if (mascota instanceof Exotico exotico) {
+                String sql = "UPDATE mascota SET nombre = ?, edad = ?, peso = ?, estado = ?, especie = ? WHERE cod_ficha = ?;";
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, exotico.getNombre());
+                    ps.setInt(2, exotico.getEdad());
+                    ps.setDouble(3, exotico.getPeso());
+                    ps.setString(4, exotico.getEstado());
+                    ps.setString(5, exotico.getEspecie());
+                    ps.setString(6, exotico.getCodigoFicha());
+                    ps.executeUpdate();
+                }
             }
-            if (mascota instanceof Gato){
-                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
-                ps.setString(1, mascota.getNombre());
-                ps.setInt(2, mascota.getEdad());
-                ps.setDouble(3, mascota.getPeso());
-            }
-            if (mascota instanceof Exotico){
-                ps = con.prepareStatement("UPDATE mascota(nombre,edad,peso) SET nombre = ?,edad = ?, peso = ?");
-                ps.setString(1, mascota.getNombre());
-                ps.setInt(2, mascota.getEdad());
-                ps.setDouble(3, mascota.getPeso());
-            }
-        } catch (SQLException sqle) {
-            throw new PersistenciaException("No se pudo actualizar la mascota");
+            actualizarContadorTutor(con, mascota.getRut());
 
+        }catch (SQLException e){
+            e.printStackTrace();
+            throw new PersistenciaException("No se pudo actualizar la mascota: " + e.getMessage());
         }
     }
     @Override
@@ -189,23 +207,51 @@ public class MascotasDAO implements MascotasDAOint {
     }
 
     public List<Tutor> ListarTutores() throws PersistenciaException {
-        String sql = "SELECT * FROM tutor;";
+        String sql = "SELECT t.rut, t.nombre_tutor, t.telefono, COUNT(m.cod_ficha) AS total_mascotas " +
+                "FROM tutor t " +
+                "LEFT JOIN mascota m ON t.rut = m.rut_tutor " +
+                "GROUP BY t.rut, t.nombre_tutor, t.telefono;";
         List<Tutor> tutores = new ArrayList<>();
-        try (Connection con = ConnectDB.getConnection()){
-           Statement stm = con.createStatement();
-            ResultSet rs = stm.executeQuery(sql);
-            while (rs.next()){
-               Tutor tutor =  new  Tutor(
-                       rs.getString("rut"),
-                       rs.getString("nombre_tutor"),
-                       rs.getInt("telefono")
+        try (Connection con = ConnectDB.getConnection();
+             Statement stm = con.createStatement();
+             ResultSet rs = stm.executeQuery(sql)) {
+            while (rs.next()) {
+                Tutor tutor = new Tutor(
+                        rs.getString("rut"),
+                        rs.getString("nombre_tutor"),
+                        rs.getInt("telefono")
                 );
+                tutor.setCantMascota(rs.getInt("total_mascotas"));
                 tutores.add(tutor);
             }
-        }
-        catch (SQLException sqle){
-            throw new PersistenciaException("No se pudieron listar los tutores");
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron listar los tutores", e);
         }
         return tutores;
+    }
+
+    public int obtenerCodigo() throws PersistenciaException {
+        String sql = "SELECT MAX(CAST(SUBSTRING(cod_ficha, 4) AS UNSIGNED)) AS max_serie FROM mascota WHERE cod_ficha LIKE 'VET%';";
+        try (Connection con = ConnectDB.getConnection();
+             Statement stm = con.createStatement();
+             ResultSet rs = stm.executeQuery(sql)) {
+            if (rs.next()) {
+                int max = rs.getInt("max_serie");
+                return (max >= 1000) ? max + 1 : 1000;
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al obtener serie de ficha: " + e.getMessage());
+        }
+        return 1000;
+    }
+
+    private void actualizarContadorTutor(Connection con, String rutTutor) throws SQLException {
+        if (rutTutor == null || rutTutor.isBlank()) return;
+        String sql = "UPDATE tutor SET cantidad_mascotas = (SELECT COUNT(*) FROM mascota WHERE rut_tutor = ?) WHERE rut = ?;";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, rutTutor);
+            ps.setString(2, rutTutor);
+            ps.executeUpdate();
+        }
     }
 }
